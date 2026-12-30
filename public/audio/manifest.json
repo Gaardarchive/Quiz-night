@@ -1,0 +1,1149 @@
+{
+  "version": 1,
+  "clips": {
+    "party/da/host/auditionLine": {
+      "path": "/audio/party/da/host/auditionLine.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/host/correctAnswer": {
+      "path": "/audio/party/da/host/correctAnswer.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/host/curtainUp": {
+      "path": "/audio/party/da/host/curtainUp.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/host/greeting": {
+      "path": "/audio/party/da/host/greeting.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/host/libraryIntro": {
+      "path": "/audio/party/da/host/libraryIntro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/host/roundIntro": {
+      "path": "/audio/party/da/host/roundIntro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/host/setupIntro": {
+      "path": "/audio/party/da/host/setupIntro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/host/soundCheck": {
+      "path": "/audio/party/da/host/soundCheck.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/host/thinkingTime": {
+      "path": "/audio/party/da/host/thinkingTime.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/host/timeUp": {
+      "path": "/audio/party/da/host/timeUp.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/host/wrongAnswer": {
+      "path": "/audio/party/da/host/wrongAnswer.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/new-years-2026/final": {
+      "path": "/audio/party/da/new-years-2026/final.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/intro": {
+      "path": "/audio/party/da/new-years-2026/intro.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q01-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q01-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q01-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q01-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q02-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q02-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q02-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q02-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q03-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q03-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q03-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q03-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q04-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q04-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q04-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q04-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q05-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q05-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q05-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q05-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q06-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q06-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q06-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q06-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q07-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q07-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q07-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q07-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q08-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q08-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q08-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q08-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q09-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q09-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q09-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q09-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q10-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q10-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q10-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q10-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q11-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q11-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q11-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q11-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q12-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q12-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q12-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q12-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q13-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q13-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q13-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q13-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q14-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q14-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q14-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q14-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q15-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q15-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q15-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q15-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q16-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q16-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q16-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q16-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q17-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q17-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q17-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q17-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q18-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q18-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q18-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q18-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q19-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q19-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q19-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q19-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q20-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q20-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q20-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q20-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q21-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q21-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q21-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q21-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q22-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q22-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q22-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q22-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q23-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q23-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q23-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q23-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q24-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q24-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q24-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q24-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q25-prompt": {
+      "path": "/audio/party/da/new-years-2026/ny26-q25-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/ny26-q25-reveal": {
+      "path": "/audio/party/da/new-years-2026/ny26-q25-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/r1-intro": {
+      "path": "/audio/party/da/new-years-2026/r1-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/r1-summary": {
+      "path": "/audio/party/da/new-years-2026/r1-summary.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/r2-intro": {
+      "path": "/audio/party/da/new-years-2026/r2-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/r2-summary": {
+      "path": "/audio/party/da/new-years-2026/r2-summary.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/r3-intro": {
+      "path": "/audio/party/da/new-years-2026/r3-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/r3-summary": {
+      "path": "/audio/party/da/new-years-2026/r3-summary.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/new-years-2026/r4-intro": {
+      "path": "/audio/party/da/new-years-2026/r4-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/da/the-friday-regular/final": {
+      "path": "/audio/party/da/the-friday-regular/final.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q01-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q01-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q01-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q01-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q02-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q02-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q02-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q02-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q03-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q03-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q03-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q03-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q04-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q04-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q04-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q04-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q05-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q05-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q05-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q05-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q06-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q06-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q06-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q06-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q07-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q07-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q07-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q07-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q08-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q08-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q08-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q08-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q09-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q09-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q09-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q09-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q10-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q10-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q10-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q10-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q11-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q11-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q11-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q11-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q12-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q12-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q12-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q12-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q13-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q13-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q13-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q13-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q14-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q14-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q14-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q14-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q15-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q15-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q15-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q15-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q16-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q16-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q16-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q16-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q17-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q17-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q17-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q17-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q18-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q18-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q18-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q18-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q19-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q19-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q19-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q19-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q20-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q20-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q20-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q20-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q21-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q21-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q21-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q21-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q22-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q22-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q22-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q22-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q23-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q23-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q23-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q23-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q24-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q24-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q24-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q24-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q25-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q25-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q25-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q25-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q26-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q26-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q26-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q26-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q27-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q27-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q27-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q27-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q28-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q28-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q28-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q28-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q29-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q29-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q29-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q29-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q30-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q30-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q30-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q30-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q31-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q31-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q31-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q31-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q32-prompt": {
+      "path": "/audio/party/da/the-friday-regular/fr-q32-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/fr-q32-reveal": {
+      "path": "/audio/party/da/the-friday-regular/fr-q32-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/intro": {
+      "path": "/audio/party/da/the-friday-regular/intro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/r1-intro": {
+      "path": "/audio/party/da/the-friday-regular/r1-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/r1-summary": {
+      "path": "/audio/party/da/the-friday-regular/r1-summary.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/r2-intro": {
+      "path": "/audio/party/da/the-friday-regular/r2-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/r2-summary": {
+      "path": "/audio/party/da/the-friday-regular/r2-summary.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/r3-intro": {
+      "path": "/audio/party/da/the-friday-regular/r3-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/r3-summary": {
+      "path": "/audio/party/da/the-friday-regular/r3-summary.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/da/the-friday-regular/r4-intro": {
+      "path": "/audio/party/da/the-friday-regular/r4-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/host/auditionLine": {
+      "path": "/audio/party/en/host/auditionLine.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/host/correctAnswer": {
+      "path": "/audio/party/en/host/correctAnswer.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/host/curtainUp": {
+      "path": "/audio/party/en/host/curtainUp.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/host/greeting": {
+      "path": "/audio/party/en/host/greeting.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/host/libraryIntro": {
+      "path": "/audio/party/en/host/libraryIntro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/host/roundIntro": {
+      "path": "/audio/party/en/host/roundIntro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/host/setupIntro": {
+      "path": "/audio/party/en/host/setupIntro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/host/soundCheck": {
+      "path": "/audio/party/en/host/soundCheck.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/host/thinkingTime": {
+      "path": "/audio/party/en/host/thinkingTime.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/host/timeUp": {
+      "path": "/audio/party/en/host/timeUp.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/host/wrongAnswer": {
+      "path": "/audio/party/en/host/wrongAnswer.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/new-years-2026/final": {
+      "path": "/audio/party/en/new-years-2026/final.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/intro": {
+      "path": "/audio/party/en/new-years-2026/intro.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q01-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q01-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q01-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q01-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q02-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q02-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q02-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q02-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q03-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q03-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q03-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q03-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q04-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q04-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q04-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q04-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q05-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q05-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q05-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q05-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q06-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q06-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q06-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q06-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q07-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q07-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q07-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q07-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q08-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q08-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q08-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q08-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q09-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q09-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q09-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q09-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q10-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q10-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q10-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q10-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q11-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q11-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q11-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q11-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q12-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q12-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q12-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q12-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q13-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q13-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q13-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q13-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q14-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q14-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q14-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q14-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q15-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q15-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q15-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q15-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q16-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q16-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q16-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q16-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q17-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q17-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q17-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q17-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q18-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q18-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q18-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q18-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q19-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q19-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q19-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q19-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q20-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q20-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q20-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q20-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q21-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q21-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q21-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q21-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q22-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q22-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q22-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q22-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q23-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q23-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q23-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q23-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q24-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q24-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q24-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q24-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q25-prompt": {
+      "path": "/audio/party/en/new-years-2026/ny26-q25-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/ny26-q25-reveal": {
+      "path": "/audio/party/en/new-years-2026/ny26-q25-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/r1-intro": {
+      "path": "/audio/party/en/new-years-2026/r1-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/r1-summary": {
+      "path": "/audio/party/en/new-years-2026/r1-summary.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/r2-intro": {
+      "path": "/audio/party/en/new-years-2026/r2-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/r2-summary": {
+      "path": "/audio/party/en/new-years-2026/r2-summary.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/r3-intro": {
+      "path": "/audio/party/en/new-years-2026/r3-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/r3-summary": {
+      "path": "/audio/party/en/new-years-2026/r3-summary.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/new-years-2026/r4-intro": {
+      "path": "/audio/party/en/new-years-2026/r4-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4-lean"
+    },
+    "party/en/the-friday-regular/final": {
+      "path": "/audio/party/en/the-friday-regular/final.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q01-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q01-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q01-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q01-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q02-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q02-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q02-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q02-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q03-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q03-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q03-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q03-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q04-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q04-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q04-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q04-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q05-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q05-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q05-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q05-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q06-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q06-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q06-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q06-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q07-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q07-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q07-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q07-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q08-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q08-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q08-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q08-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q09-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q09-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q09-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q09-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q10-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q10-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q10-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q10-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q11-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q11-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q11-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q11-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q12-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q12-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q12-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q12-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q13-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q13-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q13-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q13-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q14-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q14-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q14-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q14-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q15-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q15-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q15-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q15-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q16-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q16-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q16-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q16-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q17-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q17-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q17-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q17-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q18-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q18-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q18-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q18-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q19-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q19-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q19-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q19-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q20-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q20-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q20-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q20-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q21-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q21-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q21-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q21-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q22-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q22-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q22-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q22-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q23-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q23-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q23-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q23-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q24-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q24-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q24-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q24-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q25-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q25-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q25-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q25-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q26-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q26-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q26-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q26-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q27-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q27-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q27-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q27-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q28-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q28-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q28-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q28-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q29-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q29-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q29-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q29-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q30-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q30-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q30-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q30-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q31-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q31-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q31-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q31-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q32-prompt": {
+      "path": "/audio/party/en/the-friday-regular/fr-q32-prompt.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/fr-q32-reveal": {
+      "path": "/audio/party/en/the-friday-regular/fr-q32-reveal.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/intro": {
+      "path": "/audio/party/en/the-friday-regular/intro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/r1-intro": {
+      "path": "/audio/party/en/the-friday-regular/r1-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/r1-summary": {
+      "path": "/audio/party/en/the-friday-regular/r1-summary.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/r2-intro": {
+      "path": "/audio/party/en/the-friday-regular/r2-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/r2-summary": {
+      "path": "/audio/party/en/the-friday-regular/r2-summary.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/r3-intro": {
+      "path": "/audio/party/en/the-friday-regular/r3-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/r3-summary": {
+      "path": "/audio/party/en/the-friday-regular/r3-summary.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    },
+    "party/en/the-friday-regular/r4-intro": {
+      "path": "/audio/party/en/the-friday-regular/r4-intro.mp3",
+      "source": "elevenlabs:jerry-b-v4"
+    }
+  }
+}

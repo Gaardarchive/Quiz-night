@@ -1,0 +1,1442 @@
+{
+  "version": 1,
+  "voice": "Jerry B. - Announcer & Broadcast Voice",
+  "model": "Eleven v4",
+  "totalRecommendedClips": 168,
+  "completedOutsideBatches": [
+    {
+      "key": "party/da/host/soundCheck",
+      "locale": "da",
+      "path": "/audio/party/da/host/soundCheck.mp3",
+      "fileName": "soundCheck.mp3"
+    }
+  ],
+  "batches": {
+    "da-01": {
+      "id": "da-01",
+      "locale": "da",
+      "label": "Danish — Host, Setup, Audition & Round Framing (soundCheck already done)",
+      "scriptFile": "docs/audio/batches/da-01.txt",
+      "clipCount": 19,
+      "clips": [
+        {
+          "index": 1,
+          "key": "party/da/host/greeting",
+          "locale": "da",
+          "path": "/audio/party/da/host/greeting.mp3",
+          "fileName": "greeting.mp3",
+          "text": "JA, SKAT! Hæld noget med bobler op — nu er det showtime!"
+        },
+        {
+          "index": 2,
+          "key": "party/da/host/libraryIntro",
+          "locale": "da",
+          "path": "/audio/party/da/host/libraryIntro.mp3",
+          "fileName": "libraryIntro.mp3",
+          "text": "TROMMEHVIRVEL, TAK! Vælg aftenens drama — jeg tager glimmeret med."
+        },
+        {
+          "index": 3,
+          "key": "party/da/host/setupIntro",
+          "locale": "da",
+          "path": "/audio/party/da/host/setupIntro.mp3",
+          "fileName": "setupIntro.mp3",
+          "text": "Smid holdene på, skat, så tester vi de lækre højtalere!"
+        },
+        {
+          "index": 4,
+          "key": "party/da/host/curtainUp",
+          "locale": "da",
+          "path": "/audio/party/da/host/curtainUp.mp3",
+          "fileName": "curtainUp.mp3",
+          "text": "Giv mig lidt drama! I var fabelagtige, skat — tæppet går!"
+        },
+        {
+          "index": 5,
+          "key": "party/da/host/auditionLine",
+          "locale": "da",
+          "path": "/audio/party/da/host/auditionLine.mp3",
+          "fileName": "auditionLine.mp3",
+          "text": "JA, SKAT! Klar til glimmer, kant og helt vilde gæt?"
+        },
+        {
+          "index": 6,
+          "key": "party/da/host/roundIntro",
+          "locale": "da",
+          "path": "/audio/party/da/host/roundIntro.mp3",
+          "fileName": "roundIntro.mp3",
+          "text": "Ret på håret, skattebasser — næste akt bliver vild!"
+        },
+        {
+          "index": 7,
+          "key": "party/da/host/thinkingTime",
+          "locale": "da",
+          "path": "/audio/party/da/host/thinkingTime.mp3",
+          "fileName": "thinkingTime.mp3",
+          "text": "Dans mens I tænker — glimmer styrker hukommelsen!"
+        },
+        {
+          "index": 8,
+          "key": "party/da/host/correctAnswer",
+          "locale": "da",
+          "path": "/audio/party/da/host/correctAnswer.mp3",
+          "fileName": "correctAnswer.mp3",
+          "text": "JA, SKAT! I var fabelagtige — buk jer lige!"
+        },
+        {
+          "index": 9,
+          "key": "party/da/host/wrongAnswer",
+          "locale": "da",
+          "path": "/audio/party/da/host/wrongAnswer.mp3",
+          "fileName": "wrongAnswer.mp3",
+          "text": "Nå, det var da... interessant. Elsker stadig energien, skat!"
+        },
+        {
+          "index": 10,
+          "key": "party/da/host/timeUp",
+          "locale": "da",
+          "path": "/audio/party/da/host/timeUp.mp3",
+          "fileName": "timeUp.mp3",
+          "text": "Tiden er gået, skat! Kuglepennene ned — klar til afsløringen?"
+        },
+        {
+          "index": 11,
+          "key": "party/da/the-friday-regular/intro",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/intro.mp3",
+          "fileName": "intro.mp3",
+          "text": "JA, SKAT! Velkommen til Fredagsstamgæsten! Grib drinksene, gør kuglepennene klar, og giv mig lidt drama — vi har fire fabelagtige runder og toogtredive skønne spørgsmål!"
+        },
+        {
+          "index": 12,
+          "key": "party/da/the-friday-regular/r1-intro",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/r1-intro.mp3",
+          "fileName": "r1-intro.mp3",
+          "text": "Runde et, skattebasser! Opvarmning Med Attitude! Vis mig, at I faktisk har læst andet end gruppechats i denne uge!"
+        },
+        {
+          "index": 13,
+          "key": "party/da/the-friday-regular/r1-summary",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/r1-summary.mp3",
+          "fileName": "r1-summary.mp3",
+          "text": "Runde 1 er klaret, skat! Lad os lige tjekke stillingen, før vi fortsætter dramaet!"
+        },
+        {
+          "index": 14,
+          "key": "party/da/the-friday-regular/r2-intro",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/r2-intro.mp3",
+          "fileName": "r2-intro.mp3",
+          "text": "Åh søde, runde to er ren nordisk glamour! Broer, vikinger, legender og kage — på med vinderhatten!"
+        },
+        {
+          "index": 15,
+          "key": "party/da/the-friday-regular/r2-summary",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/r2-summary.mp3",
+          "fileName": "r2-summary.mp3",
+          "text": "Runde 2 er klaret, skat! Lad os lige tjekke stillingen, før vi fortsætter dramaet!"
+        },
+        {
+          "index": 16,
+          "key": "party/da/the-friday-regular/r3-intro",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/r3-intro.mp3",
+          "fileName": "r3-intro.mp3",
+          "text": "JA, SKAT, min yndlingsakt! Dæmp lyset og skru op for dramaet — tid til Pop, Film og Ikoner!"
+        },
+        {
+          "index": 17,
+          "key": "party/da/the-friday-regular/r3-summary",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/r3-summary.mp3",
+          "fileName": "r3-summary.mp3",
+          "text": "Runde 3 er klaret, skat! Lad os lige tjekke stillingen, før vi fortsætter dramaet!"
+        },
+        {
+          "index": 18,
+          "key": "party/da/the-friday-regular/r4-intro",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/r4-intro.mp3",
+          "fileName": "r4-intro.mp3",
+          "text": "TROMMEHVIRVEL, TAK! Det er Den Store Finale, skat! Tal, nerver og ære på spil — nu afgøres det!"
+        },
+        {
+          "index": 19,
+          "key": "party/da/the-friday-regular/final",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/final.mp3",
+          "fileName": "final.mp3",
+          "text": "TROMMEHVIRVEL, TAK! Sikke en forrygende aften, skattebasser! Giv et kæmpe bifald til aftenens vindere — I var helt igennem fabelagtige!"
+        }
+      ]
+    },
+    "da-02": {
+      "id": "da-02",
+      "locale": "da",
+      "label": "Danish — Round 1 (fr-q01 to fr-q08)",
+      "scriptFile": "docs/audio/batches/da-02.txt",
+      "clipCount": 16,
+      "clips": [
+        {
+          "index": 1,
+          "key": "party/da/the-friday-regular/fr-q01-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q01-prompt.mp3",
+          "fileName": "fr-q01-prompt.mp3",
+          "text": "Hvilket land har verdens største befolkning ifølge FN's opgørelse for 2024? A: Kina. B: Indien. C: USA. D: Indonesien."
+        },
+        {
+          "index": 2,
+          "key": "party/da/the-friday-regular/fr-q01-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q01-reveal.mp3",
+          "fileName": "fr-q01-reveal.mp3",
+          "text": "Det rigtige svar er: Indien. Indien overhalede Kina i 2023 og blev verdens folkerigeste land med over 1,4 milliarder indbyggere. Uha, vi lægger skarpt ud! Kina sad på tronen i årtier — plot twist!"
+        },
+        {
+          "index": 3,
+          "key": "party/da/the-friday-regular/fr-q02-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q02-prompt.mp3",
+          "fileName": "fr-q02-prompt.mp3",
+          "text": "Sandt eller falsk: Bananer er botanisk set bær, mens jordbær ikke er det."
+        },
+        {
+          "index": 4,
+          "key": "party/da/the-friday-regular/fr-q02-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q02-reveal.mp3",
+          "fileName": "fr-q02-reveal.mp3",
+          "text": "Det rigtige svar er: Sandt. Et bær udvikles fra én frugtknude — så bananer, druer og avocadoer tæller, mens jordbær faktisk er en falsk frugt. Jeg kan simpelthen ikke tro mine egne øjne — jordbærret har løjet for os hele livet!"
+        },
+        {
+          "index": 5,
+          "key": "party/da/the-friday-regular/fr-q03-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q03-prompt.mp3",
+          "fileName": "fr-q03-prompt.mp3",
+          "text": "Hvad er det kemiske symbol for guld i det periodiske system? A: Gd. B: Ag. C: Au. D: Go."
+        },
+        {
+          "index": 6,
+          "key": "party/da/the-friday-regular/fr-q03-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q03-reveal.mp3",
+          "fileName": "fr-q03-reveal.mp3",
+          "text": "Det rigtige svar er: Au. Au stammer fra det latinske ord aurum, der betyder lysende daggry. Ag er sølv. Mit yndlingsgrundstof, selvfølgelig — skinnende, dramatisk og alle pengene værd!"
+        },
+        {
+          "index": 7,
+          "key": "party/da/the-friday-regular/fr-q04-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q04-prompt.mp3",
+          "fileName": "fr-q04-prompt.mp3",
+          "text": "Hvilken by er Australiens hovedstad?"
+        },
+        {
+          "index": 8,
+          "key": "party/da/the-friday-regular/fr-q04-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q04-reveal.mp3",
+          "fileName": "fr-q04-reveal.mp3",
+          "text": "Det rigtige svar er: Canberra. Canberra blev bygget som et kompromis mellem rivalerne Sydney og Melbourne og blev hovedstad i 1913. Hænderne op hvis nogen skrev Sydney! Åh søde, klassisk fælde."
+        },
+        {
+          "index": 9,
+          "key": "party/da/the-friday-regular/fr-q05-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q05-prompt.mp3",
+          "fileName": "fr-q05-prompt.mp3",
+          "text": "Hvilken kunstner malede det berømte loft i Det Sixtinske Kapel i Vatikanet? A: Leonardo da Vinci. B: Michelangelo. C: Rafael. D: Botticelli."
+        },
+        {
+          "index": 10,
+          "key": "party/da/the-friday-regular/fr-q05-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q05-reveal.mp3",
+          "fileName": "fr-q05-reveal.mp3",
+          "text": "Det rigtige svar er: Michelangelo. Michelangelo malede loftet fra 1508 til 1512 stående på et træstillads — selvom han insisterede på, at han var billedhugger, ikke maler. At brokke sig over en opgave og stadig levere et mesterværk? Rent ikonisk."
+        },
+        {
+          "index": 11,
+          "key": "party/da/the-friday-regular/fr-q06-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q06-prompt.mp3",
+          "fileName": "fr-q06-prompt.mp3",
+          "text": "Sandt eller falsk: En blæksprutte har tre hjerter."
+        },
+        {
+          "index": 12,
+          "key": "party/da/the-friday-regular/fr-q06-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q06-reveal.mp3",
+          "fileName": "fr-q06-reveal.mp3",
+          "text": "Det rigtige svar er: Sandt. To hjerter pumper blod gennem gællerne, mens et tredje hjerte pumper blod rundt i resten af kroppen. Tre hjerter og stadig bedre til multitasking end halvdelen af rummet!"
+        },
+        {
+          "index": 13,
+          "key": "party/da/the-friday-regular/fr-q07-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q07-prompt.mp3",
+          "fileName": "fr-q07-prompt.mp3",
+          "text": "Hvilken japansk ret har navn efter eddike-ris — og ikke rå fisk? A: Sashimi. B: Tempura. C: Sushi. D: Ramen."
+        },
+        {
+          "index": 14,
+          "key": "party/da/the-friday-regular/fr-q07-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q07-reveal.mp3",
+          "fileName": "fr-q07-reveal.mp3",
+          "text": "Det rigtige svar er: Sushi. Sushi betyder selve den krydrede eddike-ris. Sashimi er derimod de tyndt skårne skiver rå fisk serveret alene. Så blev I officielt klogere inden næste takeaway-bestilling!"
+        },
+        {
+          "index": 15,
+          "key": "party/da/the-friday-regular/fr-q08-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q08-prompt.mp3",
+          "fileName": "fr-q08-prompt.mp3",
+          "text": "Hvad hedder den længste flod i Sydamerika?"
+        },
+        {
+          "index": 16,
+          "key": "party/da/the-friday-regular/fr-q08-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q08-reveal.mp3",
+          "fileName": "fr-q08-reveal.mp3",
+          "text": "Det rigtige svar er: Amazonfloden. Med cirka 6.400 kilometer fører Amazonfloden mere vand end de næste syv største floder i verden tilsammen. Runde et er i mål! Tjek pointene og tag en tår, skattebasser."
+        }
+      ]
+    },
+    "da-03": {
+      "id": "da-03",
+      "locale": "da",
+      "label": "Danish — Round 2 (fr-q09 to fr-q16)",
+      "scriptFile": "docs/audio/batches/da-03.txt",
+      "clipCount": 16,
+      "clips": [
+        {
+          "index": 1,
+          "key": "party/da/the-friday-regular/fr-q09-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q09-prompt.mp3",
+          "fileName": "fr-q09-prompt.mp3",
+          "text": "Hvilket år åbnede Øresundsbroen officielt mellem Danmark og Sverige? A: 1998. B: 2000. C: 2002. D: 2004."
+        },
+        {
+          "index": 2,
+          "key": "party/da/the-friday-regular/fr-q09-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q09-reveal.mp3",
+          "fileName": "fr-q09-reveal.mp3",
+          "text": "Det rigtige svar er: 2000, den første juli. Øresundsbroen åbnede 1. juli 2000 og blev indviet af Dronning Margrethe den anden og Kong Carl den sekstende Gustaf. Juli 2000! Og lige siden har turen over Øresund været ren krimidrama."
+        },
+        {
+          "index": 3,
+          "key": "party/da/the-friday-regular/fr-q10-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q10-prompt.mp3",
+          "fileName": "fr-q10-prompt.mp3",
+          "text": "Hvilken dansk forfatter skrev Den grimme ælling og Den lille Havfrue?"
+        },
+        {
+          "index": 4,
+          "key": "party/da/the-friday-regular/fr-q10-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q10-reveal.mp3",
+          "fileName": "fr-q10-reveal.mp3",
+          "text": "Det rigtige svar er: H.C. Andersen. H.C. Andersen blev født i Odense i 1805, og hans eventyr er oversat til mere end 125 sprog. Hvis nogen missede den der, ringer jeg efter sikkerhedsvagterne!"
+        },
+        {
+          "index": 5,
+          "key": "party/da/the-friday-regular/fr-q11-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q11-prompt.mp3",
+          "fileName": "fr-q11-prompt.mp3",
+          "text": "Sandt eller falsk: Finland kaldes De tusind søers land, selvom landet faktisk har over 100.000 søer."
+        },
+        {
+          "index": 6,
+          "key": "party/da/the-friday-regular/fr-q11-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q11-reveal.mp3",
+          "fileName": "fr-q11-reveal.mp3",
+          "text": "Det rigtige svar er: Sandt. Finland har omkring 188.000 søer større end 500 kvadratmeter. Lidt beskedent af Finland — jeg elsker den diskrete drama-stil!"
+        },
+        {
+          "index": 7,
+          "key": "party/da/the-friday-regular/fr-q12-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q12-prompt.mp3",
+          "fileName": "fr-q12-prompt.mp3",
+          "text": "I hvilken dansk by blev LEGO grundlagt i 1932? A: Aarhus. B: Billund. C: Esbjerg. D: Kolding."
+        },
+        {
+          "index": 8,
+          "key": "party/da/the-friday-regular/fr-q12-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q12-reveal.mp3",
+          "fileName": "fr-q12-reveal.mp3",
+          "text": "Det rigtige svar er: Billund. Tømreren Ole Kirk Christiansen begyndte at lave trælegetøj i Billund; navnet kommer af leg godt. Træd på én med bare tæer, og du opfinder et helt nyt sprog!"
+        },
+        {
+          "index": 9,
+          "key": "party/da/the-friday-regular/fr-q13-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q13-prompt.mp3",
+          "fileName": "fr-q13-prompt.mp3",
+          "text": "Hvilke to lande deler rekorden for flest Eurovision-sejre med hver syv sejre? A: Sverige og Irland. B: Sverige og Danmark. C: Norge og Italien. D: Frankrig og Irland."
+        },
+        {
+          "index": 10,
+          "key": "party/da/the-friday-regular/fr-q13-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q13-reveal.mp3",
+          "fileName": "fr-q13-reveal.mp3",
+          "text": "Det rigtige svar er: Sverige og Irland. Loreens sejr i 2023 med Tattoo sikrede Sverige landets syvende sejr, så de delte rekorden med Irland. TROMMEHVIRVEL, TAK, for Europas mest glamourøse rivalisering! Syv kroner hver!"
+        },
+        {
+          "index": 11,
+          "key": "party/da/the-friday-regular/fr-q14-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q14-prompt.mp3",
+          "fileName": "fr-q14-prompt.mp3",
+          "text": "Hvad hedder Norges højeste bjerg?"
+        },
+        {
+          "index": 12,
+          "key": "party/da/the-friday-regular/fr-q14-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q14-reveal.mp3",
+          "fileName": "fr-q14-reveal.mp3",
+          "text": "Det rigtige svar er: Galdhøpiggen. Galdhøpiggen ligger i Jotunheimen og rejser sig 2.469 meter over havets overflade. Der gives point for at komme tæt på stavningen — så sød er jeg!"
+        },
+        {
+          "index": 13,
+          "key": "party/da/the-friday-regular/fr-q15-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q15-prompt.mp3",
+          "fileName": "fr-q15-prompt.mp3",
+          "text": "Sandt eller falsk: Grønland er verdens største ø, der ikke er et kontinent."
+        },
+        {
+          "index": 14,
+          "key": "party/da/the-friday-regular/fr-q15-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q15-reveal.mp3",
+          "fileName": "fr-q15-reveal.mp3",
+          "text": "Det rigtige svar er: Sandt. Med over 2,1 millioner kvadratkilometer er Grønland næsten tre gange så stor som Ny Guinea. Stor, iskold og betagende — nærmest en diva i kortform."
+        },
+        {
+          "index": 15,
+          "key": "party/da/the-friday-regular/fr-q16-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q16-prompt.mp3",
+          "fileName": "fr-q16-prompt.mp3",
+          "text": "Hvilken berømt forlystelsespark i København åbnede i 1843? A: Bakken. B: Tivoli. C: Liseberg. D: Djurs Sommerland."
+        },
+        {
+          "index": 16,
+          "key": "party/da/the-friday-regular/fr-q16-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q16-reveal.mp3",
+          "fileName": "fr-q16-reveal.mp3",
+          "text": "Det rigtige svar er: Tivoli. Tivoli åbnede 15. august 1843 og inspirerede Walt Disney. Bakken fra 1583 er ældre — derfor årstallet 1843! Blev nogen fristet af Bakken? Åh søde, læs altid årstallet!"
+        }
+      ]
+    },
+    "da-04": {
+      "id": "da-04",
+      "locale": "da",
+      "label": "Danish — Round 3 (fr-q17 to fr-q24)",
+      "scriptFile": "docs/audio/batches/da-04.txt",
+      "clipCount": 16,
+      "clips": [
+        {
+          "index": 1,
+          "key": "party/da/the-friday-regular/fr-q17-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q17-prompt.mp3",
+          "fileName": "fr-q17-prompt.mp3",
+          "text": "Hvilket ABBA-hit har teksten: You can dance, you can jive, having the time of your life? A: Mamma Mia. B: Waterloo. C: Dancing Queen. D: Gimme! Gimme! Gimme!"
+        },
+        {
+          "index": 2,
+          "key": "party/da/the-friday-regular/fr-q17-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q17-reveal.mp3",
+          "fileName": "fr-q17-reveal.mp3",
+          "text": "Det rigtige svar er: Dancing Queen. Dancing Queen udkom i 1976 og blev ABBA's eneste nummer et-hit på den amerikanske Billboard Hot 100. Ingen sang ved bordene — vent, nej, syng ALTID med på ABBA!"
+        },
+        {
+          "index": 3,
+          "key": "party/da/the-friday-regular/fr-q18-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q18-prompt.mp3",
+          "fileName": "fr-q18-prompt.mp3",
+          "text": "I hvilken film fra 1994 spiller Tom Hanks hovedrollen med replikken: Livet er som en æske chokolade?"
+        },
+        {
+          "index": 4,
+          "key": "party/da/the-friday-regular/fr-q18-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q18-reveal.mp3",
+          "fileName": "fr-q18-reveal.mp3",
+          "text": "Det rigtige svar er: Forrest Gump. Forrest Gump vandt seks Oscars, inklusiv Bedste Film, Bedste Instruktør og Bedste Mandlige Hovedrolle. En sand klassiker — og jeg siger altså heller aldrig nej til en æske chokolade."
+        },
+        {
+          "index": 5,
+          "key": "party/da/the-friday-regular/fr-q19-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q19-prompt.mp3",
+          "fileName": "fr-q19-prompt.mp3",
+          "text": "Sandt eller falsk: Michael Jacksons Thriller fra 1982 er stadig verdens bedst sælgende album nogensinde."
+        },
+        {
+          "index": 6,
+          "key": "party/da/the-friday-regular/fr-q19-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q19-reveal.mp3",
+          "fileName": "fr-q19-reveal.mp3",
+          "text": "Det rigtige svar er: Sandt. Det anslås at have solgt omkring 70 millioner eksemplarer på verdensplan. Halvfjerds millioner! DÉT kalder jeg en albumudgivelse."
+        },
+        {
+          "index": 7,
+          "key": "party/da/the-friday-regular/fr-q20-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q20-prompt.mp3",
+          "fileName": "fr-q20-prompt.mp3",
+          "text": "Hvilken dansk film vandt Oscar for Bedste Internationale Film i 2021? A: Jagten. B: Druk. C: Retfærdighedens ryttere. D: Dronningen."
+        },
+        {
+          "index": 8,
+          "key": "party/da/the-friday-regular/fr-q20-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q20-reveal.mp3",
+          "fileName": "fr-q20-reveal.mp3",
+          "text": "Det rigtige svar er: Druk. Instrueret af Thomas Vinterberg med Mads Mikkelsen i hovedrollen — og selvfølgelig den uforglemmelige slutdans. Hvis Mads kan danse på kajen, kan I også fejre det point!"
+        },
+        {
+          "index": 9,
+          "key": "party/da/the-friday-regular/fr-q21-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q21-prompt.mp3",
+          "fileName": "fr-q21-prompt.mp3",
+          "text": "Hvad hedder den berømte kaffebar, hvor vennerne hænger ud i serien Friends? A: Java Joe's. B: Central Perk. C: Bean Scene. D: Monk's Café."
+        },
+        {
+          "index": 10,
+          "key": "party/da/the-friday-regular/fr-q21-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q21-reveal.mp3",
+          "fileName": "fr-q21-reveal.mp3",
+          "text": "Det rigtige svar er: Central Perk. Central Perk havde den ikoniske orange sofa i Greenwich Village. Monk's Café var fra Seinfeld. Kunne det spørgsmål VÆRE nemmere? Håber alle fik den!"
+        },
+        {
+          "index": 11,
+          "key": "party/da/the-friday-regular/fr-q22-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q22-prompt.mp3",
+          "fileName": "fr-q22-prompt.mp3",
+          "text": "Hvilket britisk band udgav rockklassikeren Bohemian Rhapsody i 1975?"
+        },
+        {
+          "index": 12,
+          "key": "party/da/the-friday-regular/fr-q22-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q22-reveal.mp3",
+          "fileName": "fr-q22-reveal.mp3",
+          "text": "Det rigtige svar er: Queen. Skrevet af Freddie Mercury — sangen brød alle radioregler med næsten seks minutters spilletid og intet traditionelt omkvæd. Freddie for evigt, skat! Ren teatralsk perfektion."
+        },
+        {
+          "index": 13,
+          "key": "party/da/the-friday-regular/fr-q23-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q23-prompt.mp3",
+          "fileName": "fr-q23-prompt.mp3",
+          "text": "Sandt eller falsk: Den berømte replik I'll be back blev sagt af Arnold Schwarzenegger i The Terminator fra 1984."
+        },
+        {
+          "index": 14,
+          "key": "party/da/the-friday-regular/fr-q23-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q23-reveal.mp3",
+          "fileName": "fr-q23-reveal.mp3",
+          "text": "Det rigtige svar er: Sandt. Arnold ville først sige I will be back, men instruktør James Cameron holdt fast i den ikoniske udgave. Og lige sådan — videre til rundens allersidste spørgsmål!"
+        },
+        {
+          "index": 15,
+          "key": "party/da/the-friday-regular/fr-q24-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q24-prompt.mp3",
+          "fileName": "fr-q24-prompt.mp3",
+          "text": "Hvilken kunstner vandt Album of the Year ved Grammy-uddelingen 2024 og satte rekord med fire sejre? A: Beyoncé. B: Taylor Swift. C: Adele. D: Stevie Wonder."
+        },
+        {
+          "index": 16,
+          "key": "party/da/the-friday-regular/fr-q24-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q24-reveal.mp3",
+          "fileName": "fr-q24-reveal.mp3",
+          "text": "Det rigtige svar er: Taylor Swift. Med Midnights blev Taylor Swift den første til at vinde prisen fire gange — forbi Frank Sinatra, Stevie Wonder og Paul Simon. Fire Grammys! Jeg kan knap få fire borde til at holde op med at hviske!"
+        }
+      ]
+    },
+    "da-05": {
+      "id": "da-05",
+      "locale": "da",
+      "label": "Danish — Round 4 (fr-q25 to fr-q32)",
+      "scriptFile": "docs/audio/batches/da-05.txt",
+      "clipCount": 16,
+      "clips": [
+        {
+          "index": 1,
+          "key": "party/da/the-friday-regular/fr-q25-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q25-prompt.mp3",
+          "fileName": "fr-q25-prompt.mp3",
+          "text": "Hvor højt er Eiffeltårnet i Paris helt til toppen af antennen, siden 2022?"
+        },
+        {
+          "index": 2,
+          "key": "party/da/the-friday-regular/fr-q25-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q25-reveal.mp3",
+          "fileName": "fr-q25-reveal.mp3",
+          "text": "Det rigtige svar er: 330 meter. En ny radioantenne løftet på plads med helikopter i marts 2022 øgede højden fra 324 til 330 meter. Høj, dramatisk og funklende om natten — minder det jer om nogen?"
+        },
+        {
+          "index": 3,
+          "key": "party/da/the-friday-regular/fr-q26-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q26-prompt.mp3",
+          "fileName": "fr-q26-prompt.mp3",
+          "text": "Hvor mange tangenter er der på et standard fuldstørrelses klaver?"
+        },
+        {
+          "index": 4,
+          "key": "party/da/the-friday-regular/fr-q26-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q26-reveal.mp3",
+          "fileName": "fr-q26-reveal.mp3",
+          "text": "Det rigtige svar er: 88 tangenter. Et standardklaver har 52 hvide og 36 sorte tangenter — i alt 88 tangenter over lidt mere end syv oktaver. Otteogfirs! Et stort point til dem, der ramte lige på!"
+        },
+        {
+          "index": 5,
+          "key": "party/da/the-friday-regular/fr-q27-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q27-prompt.mp3",
+          "fileName": "fr-q27-prompt.mp3",
+          "text": "Hvor mange knogler har et voksent menneske i gennemsnit?"
+        },
+        {
+          "index": 6,
+          "key": "party/da/the-friday-regular/fr-q27-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q27-reveal.mp3",
+          "fileName": "fr-q27-reveal.mp3",
+          "text": "Det rigtige svar er: 206 knogler. Babyer fødes med omkring 270 knogler, men mange vokser sammen i barndommen til 206 som voksen. Giv pointet til det tætteste hold — medmindre der sidder en læge ved bordet!"
+        },
+        {
+          "index": 7,
+          "key": "party/da/the-friday-regular/fr-q28-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q28-prompt.mp3",
+          "fileName": "fr-q28-prompt.mp3",
+          "text": "Hvilket år sank Titanic i Nordatlanten?"
+        },
+        {
+          "index": 8,
+          "key": "party/da/the-friday-regular/fr-q28-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q28-reveal.mp3",
+          "fileName": "fr-q28-reveal.mp3",
+          "text": "Det rigtige svar er: 1912. Titanic ramte isbjerget natten til 14. april 1912 og sank tidligt om morgenen 15. april. 1912 — og ja, jeg mener stadig, at der var plads på den dør!"
+        },
+        {
+          "index": 9,
+          "key": "party/da/the-friday-regular/fr-q29-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q29-prompt.mp3",
+          "fileName": "fr-q29-prompt.mp3",
+          "text": "Hvor mange minutter er der i et helt døgn på 24 timer?"
+        },
+        {
+          "index": 10,
+          "key": "party/da/the-friday-regular/fr-q29-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q29-reveal.mp3",
+          "fileName": "fr-q29-reveal.mp3",
+          "text": "Det rigtige svar er: 1.440 minutter. Fireogtyve timer gange tres minutter giver 1.440 minutter — forhåbentlig brugt klogt! Hovedregning midt i festen? Modigt, skat, meget modigt!"
+        },
+        {
+          "index": 11,
+          "key": "party/da/the-friday-regular/fr-q30-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q30-prompt.mp3",
+          "fileName": "fr-q30-prompt.mp3",
+          "text": "Hvilken planet i vores solsystem kaldes Den Røde Planet?"
+        },
+        {
+          "index": 12,
+          "key": "party/da/the-friday-regular/fr-q30-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q30-reveal.mp3",
+          "fileName": "fr-q30-reveal.mp3",
+          "text": "Det rigtige svar er: Mars. Mars får sin rustrøde farve fra jernoxid på størstedelen af overfladen. En lille vejrtrækning inden de sidste to store spørgsmål — hold fokus!"
+        },
+        {
+          "index": 13,
+          "key": "party/da/the-friday-regular/fr-q31-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q31-prompt.mp3",
+          "fileName": "fr-q31-prompt.mp3",
+          "text": "Hvor langt er et officielt maratonløb i kilometer, afrundet til nærmeste hele kilometer?"
+        },
+        {
+          "index": 14,
+          "key": "party/da/the-friday-regular/fr-q31-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q31-reveal.mp3",
+          "fileName": "fr-q31-reveal.mp3",
+          "text": "Det rigtige svar er: 42 kilometer. Den officielle distance er 42,195 kilometer — fastsat ved OL i London 1908, så løbet sluttede foran den kongelige loge. Toogfyrre kilometer! Jeg bliver forpustet af at gå hen til baren!"
+        },
+        {
+          "index": 15,
+          "key": "party/da/the-friday-regular/fr-q32-prompt",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q32-prompt.mp3",
+          "fileName": "fr-q32-prompt.mp3",
+          "text": "Sidste spørgsmål! Hvor mange grader giver vinkelsummen i en trekant tilsammen?"
+        },
+        {
+          "index": 16,
+          "key": "party/da/the-friday-regular/fr-q32-reveal",
+          "locale": "da",
+          "path": "/audio/party/da/the-friday-regular/fr-q32-reveal.mp3",
+          "fileName": "fr-q32-reveal.mp3",
+          "text": "Det rigtige svar er: 180 grader. I almindelig plan geometri giver de tre vinkler i enhver trekant altid præcis 180 grader. Kuglepennene ned, skattebasser! Tæl de sidste point sammen — nu skal vi kåre aftenens mestre!"
+        }
+      ]
+    },
+    "en-01": {
+      "id": "en-01",
+      "locale": "en",
+      "label": "English — Host, Setup, Audition & Round Framing",
+      "scriptFile": "docs/audio/batches/en-01.txt",
+      "clipCount": 20,
+      "clips": [
+        {
+          "index": 1,
+          "key": "party/en/host/greeting",
+          "locale": "en",
+          "path": "/audio/party/en/host/greeting.mp3",
+          "fileName": "greeting.mp3",
+          "text": "YES DARLING! Pour yourself something fizzy — it's showtime!"
+        },
+        {
+          "index": 2,
+          "key": "party/en/host/libraryIntro",
+          "locale": "en",
+          "path": "/audio/party/en/host/libraryIntro.mp3",
+          "fileName": "libraryIntro.mp3",
+          "text": "DRUMROLL PLEASE! Pick tonight's drama — I'll bring the sparkle."
+        },
+        {
+          "index": 3,
+          "key": "party/en/host/setupIntro",
+          "locale": "en",
+          "path": "/audio/party/en/host/setupIntro.mp3",
+          "fileName": "setupIntro.mp3",
+          "text": "Drop in your teams, honey, and let's test those gorgeous speakers!"
+        },
+        {
+          "index": 4,
+          "key": "party/en/host/soundCheck",
+          "locale": "en",
+          "path": "/audio/party/en/host/soundCheck.mp3",
+          "fileName": "soundCheck.mp3",
+          "text": "DRUMROLL PLEASE! Oh honey, those speakers are singing!"
+        },
+        {
+          "index": 5,
+          "key": "party/en/host/curtainUp",
+          "locale": "en",
+          "path": "/audio/party/en/host/curtainUp.mp3",
+          "fileName": "curtainUp.mp3",
+          "text": "Give me a little drama! You were fabulous, darling — curtain up!"
+        },
+        {
+          "index": 6,
+          "key": "party/en/host/auditionLine",
+          "locale": "en",
+          "path": "/audio/party/en/host/auditionLine.mp3",
+          "fileName": "auditionLine.mp3",
+          "text": "YES DARLING! Ready for glitter, sass, and outrageous guesses?"
+        },
+        {
+          "index": 7,
+          "key": "party/en/host/roundIntro",
+          "locale": "en",
+          "path": "/audio/party/en/host/roundIntro.mp3",
+          "fileName": "roundIntro.mp3",
+          "text": "Fix your hair, darlings — the next act is fierce!"
+        },
+        {
+          "index": 8,
+          "key": "party/en/host/thinkingTime",
+          "locale": "en",
+          "path": "/audio/party/en/host/thinkingTime.mp3",
+          "fileName": "thinkingTime.mp3",
+          "text": "Shimmy while you think — sparkles improve memory!"
+        },
+        {
+          "index": 9,
+          "key": "party/en/host/correctAnswer",
+          "locale": "en",
+          "path": "/audio/party/en/host/correctAnswer.mp3",
+          "fileName": "correctAnswer.mp3",
+          "text": "YES DARLING! You were fabulous — take a bow!"
+        },
+        {
+          "index": 10,
+          "key": "party/en/host/wrongAnswer",
+          "locale": "en",
+          "path": "/audio/party/en/host/wrongAnswer.mp3",
+          "fileName": "wrongAnswer.mp3",
+          "text": "Well, that was... interesting. Still love the energy, honey!"
+        },
+        {
+          "index": 11,
+          "key": "party/en/host/timeUp",
+          "locale": "en",
+          "path": "/audio/party/en/host/timeUp.mp3",
+          "fileName": "timeUp.mp3",
+          "text": "Time's up, darling! Pens down — ready for the reveal?"
+        },
+        {
+          "index": 12,
+          "key": "party/en/the-friday-regular/intro",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/intro.mp3",
+          "fileName": "intro.mp3",
+          "text": "YES DARLING! Welcome to Friday Night Fever! Grab your drinks, sharpen your pens, and give me a little drama — we have four fabulous rounds and thirty-two delicious questions!"
+        },
+        {
+          "index": 13,
+          "key": "party/en/the-friday-regular/r1-intro",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/r1-intro.mp3",
+          "fileName": "r1-intro.mp3",
+          "text": "Round one, darlings! Warm-Up With Attitude! Show me you actually read something other than group chats this week!"
+        },
+        {
+          "index": 14,
+          "key": "party/en/the-friday-regular/r1-summary",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/r1-summary.mp3",
+          "fileName": "r1-summary.mp3",
+          "text": "Round 1 is in the books, darling! Let's check the scoreboard before the next round of drama!"
+        },
+        {
+          "index": 15,
+          "key": "party/en/the-friday-regular/r2-intro",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/r2-intro.mp3",
+          "fileName": "r2-intro.mp3",
+          "text": "Oh honey, round two is pure Nordic glamour! Bridges, Vikings, legends, and pastries — bring your A-game!"
+        },
+        {
+          "index": 16,
+          "key": "party/en/the-friday-regular/r2-summary",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/r2-summary.mp3",
+          "fileName": "r2-summary.mp3",
+          "text": "Round 2 is in the books, darling! Let's check the scoreboard before the next round of drama!"
+        },
+        {
+          "index": 17,
+          "key": "party/en/the-friday-regular/r3-intro",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/r3-intro.mp3",
+          "fileName": "r3-intro.mp3",
+          "text": "YES DARLING, my favourite act! Lights down, drama up — it's Pop, Cinema and Iconics!"
+        },
+        {
+          "index": 18,
+          "key": "party/en/the-friday-regular/r3-summary",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/r3-summary.mp3",
+          "fileName": "r3-summary.mp3",
+          "text": "Round 3 is in the books, darling! Let's check the scoreboard before the next round of drama!"
+        },
+        {
+          "index": 19,
+          "key": "party/en/the-friday-regular/r4-intro",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/r4-intro.mp3",
+          "fileName": "r4-intro.mp3",
+          "text": "DRUMROLL PLEASE! It's the Grand Finale, darling! Numbers, nerves, and glory on the line — let's make it unforgettable!"
+        },
+        {
+          "index": 20,
+          "key": "party/en/the-friday-regular/final",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/final.mp3",
+          "fileName": "final.mp3",
+          "text": "DRUMROLL PLEASE! What an unforgettable night, darlings! Give a massive round of applause to tonight's champions — you were all absolutely fabulous!"
+        }
+      ]
+    },
+    "en-02": {
+      "id": "en-02",
+      "locale": "en",
+      "label": "English — Round 1 (fr-q01 to fr-q08)",
+      "scriptFile": "docs/audio/batches/en-02.txt",
+      "clipCount": 16,
+      "clips": [
+        {
+          "index": 1,
+          "key": "party/en/the-friday-regular/fr-q01-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q01-prompt.mp3",
+          "fileName": "fr-q01-prompt.mp3",
+          "text": "Which country is home to the world's largest population by 2024 UN estimates? A: China. B: India. C: United States. D: Indonesia."
+        },
+        {
+          "index": 2,
+          "key": "party/en/the-friday-regular/fr-q01-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q01-reveal.mp3",
+          "fileName": "fr-q01-reveal.mp3",
+          "text": "The correct answer is: India. India overtook China in 2023 to become the world's most populous country, passing 1.4 billion inhabitants. Ooh, starting spicy! China held that crown for decades — plot twist!"
+        },
+        {
+          "index": 3,
+          "key": "party/en/the-friday-regular/fr-q02-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q02-prompt.mp3",
+          "fileName": "fr-q02-prompt.mp3",
+          "text": "True or False: Bananas are botanically classified as berries, while strawberries are not."
+        },
+        {
+          "index": 4,
+          "key": "party/en/the-friday-regular/fr-q02-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q02-reveal.mp3",
+          "fileName": "fr-q02-reveal.mp3",
+          "text": "The correct answer is: True. Botanically a berry develops from a single flower ovary — so bananas, grapes, and even avocados count, while strawberries are accessory fruits. I simply cannot believe what I'm seeing — the strawberry has been lying to us our whole lives!"
+        },
+        {
+          "index": 5,
+          "key": "party/en/the-friday-regular/fr-q03-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q03-prompt.mp3",
+          "fileName": "fr-q03-prompt.mp3",
+          "text": "What is the chemical symbol for gold on the periodic table? A: Gd. B: Ag. C: Au. D: Go."
+        },
+        {
+          "index": 6,
+          "key": "party/en/the-friday-regular/fr-q03-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q03-reveal.mp3",
+          "fileName": "fr-q03-reveal.mp3",
+          "text": "The correct answer is: Au. Au comes from the Latin word aurum, meaning shining dawn. Ag is silver. My favourite element, obviously — shiny, dramatic, and worth every penny!"
+        },
+        {
+          "index": 7,
+          "key": "party/en/the-friday-regular/fr-q04-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q04-prompt.mp3",
+          "fileName": "fr-q04-prompt.mp3",
+          "text": "Which city is the capital of Australia?"
+        },
+        {
+          "index": 8,
+          "key": "party/en/the-friday-regular/fr-q04-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q04-reveal.mp3",
+          "fileName": "fr-q04-reveal.mp3",
+          "text": "The correct answer is: Canberra. Canberra was purpose-built as a compromise between rivals Sydney and Melbourne and became the capital in 1913. Hands up if someone wrote Sydney! Oh honey, classic trap."
+        },
+        {
+          "index": 9,
+          "key": "party/en/the-friday-regular/fr-q05-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q05-prompt.mp3",
+          "fileName": "fr-q05-prompt.mp3",
+          "text": "Which painter created the iconic ceiling frescoes of the Sistine Chapel in Vatican City? A: Leonardo da Vinci. B: Michelangelo. C: Raphael. D: Botticelli."
+        },
+        {
+          "index": 10,
+          "key": "party/en/the-friday-regular/fr-q05-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q05-reveal.mp3",
+          "fileName": "fr-q05-reveal.mp3",
+          "text": "The correct answer is: Michelangelo. Michelangelo painted the ceiling between 1508 and 1512 while standing on wooden scaffolding, despite famously insisting he was a sculptor, not a painter. Complaining about a project and still delivering a masterpiece? Iconic behaviour."
+        },
+        {
+          "index": 11,
+          "key": "party/en/the-friday-regular/fr-q06-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q06-prompt.mp3",
+          "fileName": "fr-q06-prompt.mp3",
+          "text": "True or False: An octopus has three hearts."
+        },
+        {
+          "index": 12,
+          "key": "party/en/the-friday-regular/fr-q06-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q06-reveal.mp3",
+          "fileName": "fr-q06-reveal.mp3",
+          "text": "The correct answer is: True. Two branchial hearts pump blood through the gills, while a third systemic heart pumps blood to the rest of the body. Three hearts and still better at multitasking than half of this room!"
+        },
+        {
+          "index": 13,
+          "key": "party/en/the-friday-regular/fr-q07-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q07-prompt.mp3",
+          "fileName": "fr-q07-prompt.mp3",
+          "text": "Which Japanese dish takes its name from the phrase vinegared rice, not raw fish? A: Sashimi. B: Tempura. C: Sushi. D: Ramen."
+        },
+        {
+          "index": 14,
+          "key": "party/en/the-friday-regular/fr-q07-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q07-reveal.mp3",
+          "fileName": "fr-q07-reveal.mp3",
+          "text": "The correct answer is: Sushi. Sushi refers specifically to the seasoned vinegared rice. Sashimi is the term for thinly sliced raw fish or meat served on its own. Consider yourselves officially educated before the next takeaway order!"
+        },
+        {
+          "index": 15,
+          "key": "party/en/the-friday-regular/fr-q08-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q08-prompt.mp3",
+          "fileName": "fr-q08-prompt.mp3",
+          "text": "What is the longest river flowing through mainland South America?"
+        },
+        {
+          "index": 16,
+          "key": "party/en/the-friday-regular/fr-q08-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q08-reveal.mp3",
+          "fileName": "fr-q08-reveal.mp3",
+          "text": "The correct answer is: Amazon River. Stretching roughly 6,400 kilometres, the Amazon carries more water than the next seven largest rivers in the world combined. Round one complete! Check your scores and hydrate, darlings."
+        }
+      ]
+    },
+    "en-03": {
+      "id": "en-03",
+      "locale": "en",
+      "label": "English — Round 2 (fr-q09 to fr-q16)",
+      "scriptFile": "docs/audio/batches/en-03.txt",
+      "clipCount": 16,
+      "clips": [
+        {
+          "index": 1,
+          "key": "party/en/the-friday-regular/fr-q09-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q09-prompt.mp3",
+          "fileName": "fr-q09-prompt.mp3",
+          "text": "Which year did the Øresund Bridge officially open between Denmark and Sweden? A: 1998. B: 2000. C: 2002. D: 2004."
+        },
+        {
+          "index": 2,
+          "key": "party/en/the-friday-regular/fr-q09-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q09-reveal.mp3",
+          "fileName": "fr-q09-reveal.mp3",
+          "text": "The correct answer is: 2000, July 1. The Øresund Bridge opened on 1 July 2000, inaugurated by Denmark's Queen Margrethe the Second and Sweden's King Carl the Sixteenth Gustaf. July 2000! And ever since, crossing to Sweden has been gloriously dramatic — ask any crime show."
+        },
+        {
+          "index": 3,
+          "key": "party/en/the-friday-regular/fr-q10-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q10-prompt.mp3",
+          "fileName": "fr-q10-prompt.mp3",
+          "text": "Which Danish fairy-tale author wrote The Ugly Duckling and The Little Mermaid?"
+        },
+        {
+          "index": 4,
+          "key": "party/en/the-friday-regular/fr-q10-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q10-reveal.mp3",
+          "fileName": "fr-q10-reveal.mp3",
+          "text": "The correct answer is: Hans Christian Andersen. Born in Odense in 1805, his fairy tales have been translated into more than 125 languages. If nobody got that one, I am calling security!"
+        },
+        {
+          "index": 5,
+          "key": "party/en/the-friday-regular/fr-q11-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q11-prompt.mp3",
+          "fileName": "fr-q11-prompt.mp3",
+          "text": "True or False: Finland is officially nicknamed The Land of a Thousand Lakes, though it actually has over 100,000 lakes."
+        },
+        {
+          "index": 6,
+          "key": "party/en/the-friday-regular/fr-q11-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q11-reveal.mp3",
+          "fileName": "fr-q11-reveal.mp3",
+          "text": "The correct answer is: True. Finland has roughly 188,000 lakes larger than 500 square metres. A tiny bit modest, Finland — I respect the understated drama!"
+        },
+        {
+          "index": 7,
+          "key": "party/en/the-friday-regular/fr-q12-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q12-prompt.mp3",
+          "fileName": "fr-q12-prompt.mp3",
+          "text": "In which Danish town was the LEGO Group founded in 1932? A: Aarhus. B: Billund. C: Esbjerg. D: Kolding."
+        },
+        {
+          "index": 8,
+          "key": "party/en/the-friday-regular/fr-q12-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q12-reveal.mp3",
+          "fileName": "fr-q12-reveal.mp3",
+          "text": "The correct answer is: Billund. Carpenter Ole Kirk Christiansen started making wooden toys in Billund; the name comes from the Danish words leg godt — play well. Step on one barefoot and you'll discover a whole new vocabulary!"
+        },
+        {
+          "index": 9,
+          "key": "party/en/the-friday-regular/fr-q13-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q13-prompt.mp3",
+          "fileName": "fr-q13-prompt.mp3",
+          "text": "Which two countries share the record for winning the Eurovision Song Contest the most times, tied at 7 victories as of 2024? A: Sweden and Ireland. B: Sweden and Denmark. C: Norway and Italy. D: France and Ireland."
+        },
+        {
+          "index": 10,
+          "key": "party/en/the-friday-regular/fr-q13-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q13-reveal.mp3",
+          "fileName": "fr-q13-reveal.mp3",
+          "text": "The correct answer is: Sweden and Ireland. Loreen's 2023 victory with Tattoo gave Sweden its seventh win, tying Ireland's long-standing record of seven crowns. DRUMROLL PLEASE for the most fabulous rivalry in Europe! Seven crowns each!"
+        },
+        {
+          "index": 11,
+          "key": "party/en/the-friday-regular/fr-q14-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q14-prompt.mp3",
+          "fileName": "fr-q14-prompt.mp3",
+          "text": "What is the name of Norway's highest mountain peak?"
+        },
+        {
+          "index": 12,
+          "key": "party/en/the-friday-regular/fr-q14-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q14-reveal.mp3",
+          "fileName": "fr-q14-reveal.mp3",
+          "text": "The correct answer is: Galdhøpiggen. Located in the Jotunheimen range, Galdhøpiggen rises to 2,469 metres above sea level. Points if you got close to spelling it — I'm generous like that!"
+        },
+        {
+          "index": 13,
+          "key": "party/en/the-friday-regular/fr-q15-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q15-prompt.mp3",
+          "fileName": "fr-q15-prompt.mp3",
+          "text": "True or False: Greenland is the world's largest island that is not a continent."
+        },
+        {
+          "index": 14,
+          "key": "party/en/the-friday-regular/fr-q15-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q15-reveal.mp3",
+          "fileName": "fr-q15-reveal.mp3",
+          "text": "The correct answer is: True. Covering over 2.1 million square kilometres, Greenland is nearly three times the size of New Guinea, the second-largest island. Big, icy, breathtaking — basically a diva in geography form."
+        },
+        {
+          "index": 15,
+          "key": "party/en/the-friday-regular/fr-q16-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q16-prompt.mp3",
+          "fileName": "fr-q16-prompt.mp3",
+          "text": "Which famous Copenhagen amusement park opened in 1843, making it one of the world's oldest still operating? A: Bakken. B: Tivoli Gardens. C: Liseberg. D: Djurs Sommerland."
+        },
+        {
+          "index": 16,
+          "key": "party/en/the-friday-regular/fr-q16-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q16-reveal.mp3",
+          "fileName": "fr-q16-reveal.mp3",
+          "text": "The correct answer is: Tivoli Gardens. Tivoli opened on 15 August 1843 and famously inspired Walt Disney. Bakken, from 1583, is even older — that's why the question says 1843! Did Bakken tempt anyone? Oh honey, always read the year!"
+        }
+      ]
+    },
+    "en-04": {
+      "id": "en-04",
+      "locale": "en",
+      "label": "English — Round 3 (fr-q17 to fr-q24)",
+      "scriptFile": "docs/audio/batches/en-04.txt",
+      "clipCount": 16,
+      "clips": [
+        {
+          "index": 1,
+          "key": "party/en/the-friday-regular/fr-q17-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q17-prompt.mp3",
+          "fileName": "fr-q17-prompt.mp3",
+          "text": "Which ABBA hit begins with the lyric: You can dance, you can jive, having the time of your life? A: Mamma Mia. B: Waterloo. C: Dancing Queen. D: Gimme! Gimme! Gimme!"
+        },
+        {
+          "index": 2,
+          "key": "party/en/the-friday-regular/fr-q17-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q17-reveal.mp3",
+          "fileName": "fr-q17-reveal.mp3",
+          "text": "The correct answer is: Dancing Queen. Released in 1976, Dancing Queen became ABBA's only US Billboard Hot 100 number-one single. No singing at the tables — wait, actually, ALWAYS sing ABBA!"
+        },
+        {
+          "index": 3,
+          "key": "party/en/the-friday-regular/fr-q18-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q18-prompt.mp3",
+          "fileName": "fr-q18-prompt.mp3",
+          "text": "Which 1994 film stars Tom Hanks as a man waiting on a bench telling strangers: Life was like a box of chocolates?"
+        },
+        {
+          "index": 4,
+          "key": "party/en/the-friday-regular/fr-q18-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q18-reveal.mp3",
+          "fileName": "fr-q18-reveal.mp3",
+          "text": "The correct answer is: Forrest Gump. Forrest Gump won six Academy Awards, including Best Picture, Best Director, and Best Actor. A classic — and frankly, I never say no to a box of chocolates either."
+        },
+        {
+          "index": 5,
+          "key": "party/en/the-friday-regular/fr-q19-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q19-prompt.mp3",
+          "fileName": "fr-q19-prompt.mp3",
+          "text": "True or False: Michael Jackson's Thriller from 1982 remains the best-selling album of all time."
+        },
+        {
+          "index": 6,
+          "key": "party/en/the-friday-regular/fr-q19-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q19-reveal.mp3",
+          "fileName": "fr-q19-reveal.mp3",
+          "text": "The correct answer is: True. Estimates place worldwide sales at roughly 70 million copies, far ahead of every other studio album. Seventy million copies! Now THAT is what I call an album launch."
+        },
+        {
+          "index": 7,
+          "key": "party/en/the-friday-regular/fr-q20-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q20-prompt.mp3",
+          "fileName": "fr-q20-prompt.mp3",
+          "text": "Which Danish film won the 2021 Oscar for Best International Feature Film? A: The Hunt. B: Another Round. C: Riders of Justice. D: Queen of Hearts."
+        },
+        {
+          "index": 8,
+          "key": "party/en/the-friday-regular/fr-q20-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q20-reveal.mp3",
+          "fileName": "fr-q20-reveal.mp3",
+          "text": "The correct answer is: Another Round — Druk! Directed by Thomas Vinterberg and starring Mads Mikkelsen, Another Round swept awards worldwide and featured that unforgettable final dance. If Mads can dance on the harbour, you can celebrate that point!"
+        },
+        {
+          "index": 9,
+          "key": "party/en/the-friday-regular/fr-q21-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q21-prompt.mp3",
+          "fileName": "fr-q21-prompt.mp3",
+          "text": "What is the name of the fictional coffee shop where the six main characters hang out in Friends? A: Java Joe's. B: Central Perk. C: Bean Scene. D: Monk's Café."
+        },
+        {
+          "index": 10,
+          "key": "party/en/the-friday-regular/fr-q21-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q21-reveal.mp3",
+          "fileName": "fr-q21-reveal.mp3",
+          "text": "The correct answer is: Central Perk. Central Perk featured the iconic orange couch in Greenwich Village. Monk's Café was the diner in Seinfeld. Could that question BE any easier? Hopefully everyone nailed it!"
+        },
+        {
+          "index": 11,
+          "key": "party/en/the-friday-regular/fr-q22-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q22-prompt.mp3",
+          "fileName": "fr-q22-prompt.mp3",
+          "text": "Which British band released the landmark 1975 rock-opera single Bohemian Rhapsody?"
+        },
+        {
+          "index": 12,
+          "key": "party/en/the-friday-regular/fr-q22-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q22-reveal.mp3",
+          "fileName": "fr-q22-reveal.mp3",
+          "text": "The correct answer is: Queen. Written by Freddie Mercury, Bohemian Rhapsody famously broke radio rules with a nearly six-minute runtime and zero traditional chorus. Freddie forever, darlings! Pure theatrical perfection."
+        },
+        {
+          "index": 13,
+          "key": "party/en/the-friday-regular/fr-q23-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q23-prompt.mp3",
+          "fileName": "fr-q23-prompt.mp3",
+          "text": "True or False: The famous I'll be back line was spoken by Arnold Schwarzenegger in The Terminator from 1984."
+        },
+        {
+          "index": 14,
+          "key": "party/en/the-friday-regular/fr-q23-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q23-reveal.mp3",
+          "fileName": "fr-q23-reveal.mp3",
+          "text": "The correct answer is: True. Arnold originally asked to say I will be back, feeling the contraction sounded unnatural, before James Cameron insisted on the now-iconic delivery. And just like that — we'll be right back with the final question of the round!"
+        },
+        {
+          "index": 15,
+          "key": "party/en/the-friday-regular/fr-q24-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q24-prompt.mp3",
+          "fileName": "fr-q24-prompt.mp3",
+          "text": "Which artist swept Album of the Year at the 2024 Grammys, becoming the first person ever to win it four times? A: Beyoncé. B: Taylor Swift. C: Adele. D: Stevie Wonder."
+        },
+        {
+          "index": 16,
+          "key": "party/en/the-friday-regular/fr-q24-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q24-reveal.mp3",
+          "fileName": "fr-q24-reveal.mp3",
+          "text": "The correct answer is: Taylor Swift. Winning for Midnights made Taylor Swift the first artist with four Album of the Year Grammys, passing Frank Sinatra, Stevie Wonder, and Paul Simon. Four Grammys! I can barely get four tables to stop whispering during clues!"
+        }
+      ]
+    },
+    "en-05": {
+      "id": "en-05",
+      "locale": "en",
+      "label": "English — Round 4 (fr-q25 to fr-q32)",
+      "scriptFile": "docs/audio/batches/en-05.txt",
+      "clipCount": 16,
+      "clips": [
+        {
+          "index": 1,
+          "key": "party/en/the-friday-regular/fr-q25-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q25-prompt.mp3",
+          "fileName": "fr-q25-prompt.mp3",
+          "text": "How tall is the Eiffel Tower in Paris, to the tip of the antenna as of 2022?"
+        },
+        {
+          "index": 2,
+          "key": "party/en/the-friday-regular/fr-q25-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q25-reveal.mp3",
+          "fileName": "fr-q25-reveal.mp3",
+          "text": "The correct answer is: 330 metres. A new radio antenna added by helicopter in March 2022 raised the Eiffel Tower's height from 324 metres to 330 metres. Tall, dramatic, and glowing at night — remind you of anyone?"
+        },
+        {
+          "index": 3,
+          "key": "party/en/the-friday-regular/fr-q26-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q26-prompt.mp3",
+          "fileName": "fr-q26-prompt.mp3",
+          "text": "How many keys are on a standard full-size modern piano?"
+        },
+        {
+          "index": 4,
+          "key": "party/en/the-friday-regular/fr-q26-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q26-reveal.mp3",
+          "fileName": "fr-q26-reveal.mp3",
+          "text": "The correct answer is: 88 keys. A standard piano has 52 white keys and 36 black keys, totaling 88 keys spanning just over seven octaves. Eighty-eight! Point to whoever actually nailed it exactly!"
+        },
+        {
+          "index": 5,
+          "key": "party/en/the-friday-regular/fr-q27-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q27-prompt.mp3",
+          "fileName": "fr-q27-prompt.mp3",
+          "text": "How many bones are in the average adult human body?"
+        },
+        {
+          "index": 6,
+          "key": "party/en/the-friday-regular/fr-q27-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q27-reveal.mp3",
+          "fileName": "fr-q27-reveal.mp3",
+          "text": "The correct answer is: 206 bones. Babies are born with around 270 soft bones, many of which fuse together during childhood to leave 206 in adulthood. Give the point to the closest team — or exact if someone's secretly a doctor!"
+        },
+        {
+          "index": 7,
+          "key": "party/en/the-friday-regular/fr-q28-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q28-prompt.mp3",
+          "fileName": "fr-q28-prompt.mp3",
+          "text": "In what year did the Titanic sink in the North Atlantic?"
+        },
+        {
+          "index": 8,
+          "key": "party/en/the-friday-regular/fr-q28-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q28-reveal.mp3",
+          "fileName": "fr-q28-reveal.mp3",
+          "text": "The correct answer is: 1912. RMS Titanic struck an iceberg on the night of 14 April 1912 and sank in the early hours of 15 April. 1912 — and yes, I still believe there was room on that door!"
+        },
+        {
+          "index": 9,
+          "key": "party/en/the-friday-regular/fr-q29-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q29-prompt.mp3",
+          "fileName": "fr-q29-prompt.mp3",
+          "text": "How many minutes are in a full 24-hour day?"
+        },
+        {
+          "index": 10,
+          "key": "party/en/the-friday-regular/fr-q29-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q29-reveal.mp3",
+          "fileName": "fr-q29-reveal.mp3",
+          "text": "The correct answer is: 1,440 minutes. 24 hours times 60 minutes equals 1,440 minutes — hopefully spent doing better things than arguing over quiz answers! Mental math after a drink? Brave, honey, very brave!"
+        },
+        {
+          "index": 11,
+          "key": "party/en/the-friday-regular/fr-q30-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q30-prompt.mp3",
+          "fileName": "fr-q30-prompt.mp3",
+          "text": "Which planet in our solar system is known as the Red Planet?"
+        },
+        {
+          "index": 12,
+          "key": "party/en/the-friday-regular/fr-q30-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q30-reveal.mp3",
+          "fileName": "fr-q30-reveal.mp3",
+          "text": "The correct answer is: Mars. Mars gets its rusty red appearance from iron oxide covering much of its surface. A breather before the last two big swings — don't slip now!"
+        },
+        {
+          "index": 13,
+          "key": "party/en/the-friday-regular/fr-q31-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q31-prompt.mp3",
+          "fileName": "fr-q31-prompt.mp3",
+          "text": "Roughly how long is a standard Olympic marathon race in kilometres, rounded to the nearest whole kilometre?"
+        },
+        {
+          "index": 14,
+          "key": "party/en/the-friday-regular/fr-q31-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q31-reveal.mp3",
+          "fileName": "fr-q31-reveal.mp3",
+          "text": "The correct answer is: 42 kilometres. The official distance is 42.195 kilometres, famously standardized at the 1908 London Olympics so the race finished in front of the Royal Box. Forty-two kilometres! I get winded walking to the bar!"
+        },
+        {
+          "index": 15,
+          "key": "party/en/the-friday-regular/fr-q32-prompt",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q32-prompt.mp3",
+          "fileName": "fr-q32-prompt.mp3",
+          "text": "Final question! How many degrees are in the interior angles of a triangle combined?"
+        },
+        {
+          "index": 16,
+          "key": "party/en/the-friday-regular/fr-q32-reveal",
+          "locale": "en",
+          "path": "/audio/party/en/the-friday-regular/fr-q32-reveal.mp3",
+          "fileName": "fr-q32-reveal.mp3",
+          "text": "The correct answer is: 180 degrees. In flat Euclidean geometry, the three interior angles of every triangle always add up to exactly 180 degrees. Pens down, darlings! Tally those final points — it is time to crown our champions!"
+        }
+      ]
+    }
+  }
+}

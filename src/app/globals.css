@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+:root,
+[data-henrik="party"] {
+  --theme-bg: #120720;
+  --theme-panel: #1f0d36;
+  --theme-surface: #2a1247;
+  --theme-elevated: #36185a;
+  --theme-accent: #ff3b94;
+  --theme-accent-soft: #ff85bf;
+  --theme-accent-2: #ff8a3d;
+  --theme-accent-2-soft: #ffc08a;
+  --theme-gold: #ffca4b;
+  --theme-gold-soft: #ffe49a;
+  --theme-cream: #fff8f0;
+  --theme-cream-muted: #dbc6ec;
+  --theme-spotlight-a: rgba(255, 59, 148, 0.28);
+  --theme-spotlight-b: rgba(168, 85, 247, 0.26);
+  --theme-spotlight-c: rgba(255, 138, 61, 0.16);
+  --theme-gradient-top: #1a082f;
+  --theme-gradient-bottom: #0d0418;
+}
+
+[data-henrik="computer"] {
+  --theme-bg: #050d1d;
+  --theme-panel: #0b1a33;
+  --theme-surface: #112648;
+  --theme-elevated: #183562;
+  --theme-accent: #00d4ff;
+  --theme-accent-soft: #80ecff;
+  --theme-accent-2: #4f7cff;
+  --theme-accent-2-soft: #a4bfff;
+  --theme-gold: #67e8f9;
+  --theme-gold-soft: #c3f7ff;
+  --theme-cream: #eef8ff;
+  --theme-cream-muted: #a9cce6;
+  --theme-spotlight-a: rgba(0, 212, 255, 0.24);
+  --theme-spotlight-b: rgba(79, 124, 255, 0.26);
+  --theme-spotlight-c: rgba(103, 232, 249, 0.14);
+  --theme-gradient-top: #091834;
+  --theme-gradient-bottom: #030814;
+}
+
+[data-henrik="sports"] {
+  --theme-bg: #071a12;
+  --theme-panel: #0d2b1d;
+  --theme-surface: #143e2b;
+  --theme-elevated: #1b5239;
+  --theme-accent: #22c55e;
+  --theme-accent-soft: #86efac;
+  --theme-accent-2: #f59e0b;
+  --theme-accent-2-soft: #fde68a;
+  --theme-gold: #fbbf24;
+  --theme-gold-soft: #fef08a;
+  --theme-cream: #f5fff8;
+  --theme-cream-muted: #b9dcc5;
+  --theme-spotlight-a: rgba(34, 197, 94, 0.24);
+  --theme-spotlight-b: rgba(245, 158, 11, 0.22);
+  --theme-spotlight-c: rgba(251, 191, 36, 0.14);
+  --theme-gradient-top: #0c2e1e;
+  --theme-gradient-bottom: #04110b;
+}
+
+[data-henrik="rpg"] {
+  --theme-bg: #0e081f;
+  --theme-panel: #1c113a;
+  --theme-surface: #281952;
+  --theme-elevated: #36226b;
+  --theme-accent: #a855f7;
+  --theme-accent-soft: #d8b4fe;
+  --theme-accent-2: #f5c542;
+  --theme-accent-2-soft: #fde68a;
+  --theme-gold: #f5c542;
+  --theme-gold-soft: #fff0b3;
+  --theme-cream: #fbf6ff;
+  --theme-cream-muted: #d4c3e8;
+  --theme-spotlight-a: rgba(168, 85, 247, 0.28);
+  --theme-spotlight-b: rgba(245, 197, 66, 0.2);
+  --theme-spotlight-c: rgba(124, 58, 237, 0.18);
+  --theme-gradient-top: #1a0f3b;
+  --theme-gradient-bottom: #090414;
+}
+
+[data-henrik="beaver"] {
+  --theme-bg: #101a11;
+  --theme-panel: #1c2d1b;
+  --theme-surface: #263d23;
+  --theme-elevated: #334f2d;
+  --theme-accent: #78c850;
+  --theme-accent-soft: #bce8a2;
+  --theme-accent-2: #d97736;
+  --theme-accent-2-soft: #f5bc8a;
+  --theme-gold: #eab354;
+  --theme-gold-soft: #f9dda4;
+  --theme-cream: #f8f4e8;
+  --theme-cream-muted: #c8d1ba;
+  --theme-spotlight-a: rgba(120, 200, 80, 0.2);
+  --theme-spotlight-b: rgba(217, 119, 54, 0.22);
+  --theme-spotlight-c: rgba(234, 179, 84, 0.14);
+  --theme-gradient-top: #1a2b17;
+  --theme-gradient-bottom: #0a110b;
+}
+
+@theme inline {
+  --color-pub-bg: var(--theme-bg);
+  --color-pub-panel: var(--theme-panel);
+  --color-pub-surface: var(--theme-surface);
+  --color-pub-elevated: var(--theme-elevated);
+  --color-brass: var(--theme-gold);
+  --color-brass-soft: var(--theme-gold-soft);
+  --color-magenta: var(--theme-accent);
+  --color-magenta-soft: var(--theme-accent-soft);
+  --color-violet: var(--theme-accent-2);
+  --color-cream: var(--theme-cream);
+  --color-cream-muted: var(--theme-cream-muted);
+  --color-coral: var(--theme-accent-2);
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+@keyframes henrik-shimmy {
+  0%, 100% {
+    transform: translateY(0) rotate(-1.2deg);
+  }
+  25% {
+    transform: translateY(-4px) rotate(1.4deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-3px) rotate(-1.5deg);
+  }
+}
+
+@keyframes henrik-talk {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.015);
+  }
+}
+
+@keyframes henrik-sparkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.animate-henrik-shimmy {
+  animation: henrik-shimmy 1.5s ease-in-out infinite;
+}
+
+.animate-henrik-talk {
+  animation: henrik-talk 0.55s ease-in-out infinite;
+}
+
+.animate-henrik-sparkle {
+  animation: henrik-sparkle 1.5s ease-in-out infinite;
+}
+
+html,
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-cream);
+  transition: background-color 0.45s ease, color 0.3s ease;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 62% 48% at 80% 10%, var(--theme-spotlight-a), transparent 62%),
+    radial-gradient(ellipse 58% 46% at 15% 4%, var(--theme-spotlight-b), transparent 60%),
+    radial-gradient(ellipse 50% 42% at 50% 95%, var(--theme-spotlight-c), transparent 68%),
+    linear-gradient(180deg, var(--theme-gradient-top) 0%, var(--theme-bg) 55%, var(--theme-gradient-bottom) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Character-specific subtle full-page atmospheric textures */
+[data-henrik="computer"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black, transparent 85%);
+  z-index: 0;
+}
+
+[data-henrik="sports"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    -35deg,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 2px,
+    transparent 2px,
+    transparent 48px
+  );
+  z-index: 0;
+}
+
+[data-henrik="rpg"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(245, 197, 66, 0.09) 0px, transparent 2px),
+    radial-gradient(circle at 75% 22%, rgba(216, 180, 254, 0.12) 0px, transparent 2.5px),
+    radial-gradient(circle at 60% 75%, rgba(245, 197, 66, 0.08) 0px, transparent 2px),
+    radial-gradient(circle at 35% 80%, rgba(168, 85, 247, 0.12) 0px, transparent 2.5px);
+  background-size: 260px 260px;
+  z-index: 0;
+}
+
+[data-henrik="beaver"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 18% 28%, rgba(234, 179, 84, 0.08) 0px, transparent 90px),
+    radial-gradient(circle at 82% 72%, rgba(120, 200, 80, 0.07) 0px, transparent 110px);
+  z-index: 0;
+}
+
+[data-henrik="party"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(255, 202, 75, 0.14) 0px, transparent 2.2px),
+    radial-gradient(circle at 78% 26%, rgba(255, 133, 191, 0.16) 0px, transparent 2.5px),
+    radial-gradient(circle at 64% 68%, rgba(255, 202, 75, 0.12) 0px, transparent 2px),
+    radial-gradient(circle at 30% 76%, rgba(255, 138, 61, 0.14) 0px, transparent 2.2px);
+  background-size: 240px 240px;
+  z-index: 0;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
