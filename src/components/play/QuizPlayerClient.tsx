@@ -5,8 +5,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  Captions,
-  CaptionsOff,
   Check,
   Eye,
   Minus,
@@ -79,9 +77,6 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
   const {
     speakText,
     stopSpeech,
-    captionsVisible,
-    toggleCaptions,
-    setCaptionsVisible,
     isMuted,
     toggleMute,
     volume,
@@ -161,16 +156,13 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
       setTeams(saved.teams);
       setTimerPreset(saved.timerPreset);
       setSecondsLeft(TIMER_SECONDS[saved.timerPreset]);
-      if (typeof saved.subtitlesEnabled === "boolean") {
-        setCaptionsVisible(saved.subtitlesEnabled);
-      }
       if (typeof saved.volume === "number") {
         setVolume(saved.volume);
       }
       setSetupApplied(true);
     }, 0);
     return () => window.clearTimeout(id);
-  }, [locale, quiz.slug, setCaptionsVisible, setVolume, setupApplied]);
+  }, [locale, quiz.slug, setVolume, setupApplied]);
 
   // Keep activeSpokenRef pointing at introLine while on the intro screen,
   // and silently preload the opening clip & Round 1 intro so playback starts instantaneously.
@@ -633,24 +625,6 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
             className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-pub-surface text-brass ring-1 ring-cream/12 transition hover:bg-pub-elevated"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleCaptions}
-            aria-label={locale === "da" ? "Undertekster" : "Captions"}
-            title={locale === "da" ? "Undertekster" : "Captions"}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-full ring-1 transition ${
-              captionsVisible
-                ? "bg-pub-surface text-brass ring-cream/12"
-                : "bg-pub-bg/60 text-cream-muted ring-cream/10"
-            }`}
-          >
-            {captionsVisible ? (
-              <Captions className="h-4 w-4" />
-            ) : (
-              <CaptionsOff className="h-4 w-4" />
-            )}
           </button>
 
           <button
@@ -1236,11 +1210,9 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
                 </div>
               ) : null}
 
-              {captionsVisible ? (
-                <p className="mt-2.5 text-base leading-relaxed text-cream/95">
-                  &ldquo;{captionText}&rdquo;
-                </p>
-              ) : null}
+              <p className="mt-2.5 text-base leading-relaxed text-cream/95">
+                &ldquo;{captionText}&rdquo;
+              </p>
 
               {!voiceAvailability.supported &&
               !voiceAvailability.prerecordedReady ? (

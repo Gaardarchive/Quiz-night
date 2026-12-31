@@ -111,8 +111,8 @@ export const CURATED_QUIZZES: QuizSummary[] = [
       da: "Nytårsquiz 2026",
     },
     subtitle: {
-      en: "25 verified highlights from 2026 — sport, Eurovision, Oscars, Denmark & space.",
-      da: "25 rigtige spørgsmål om 2026 — sport, Eurovision, Oscars, Danmark & rummet.",
+      en: "25 highlights from 2026 — sport, Eurovision, Oscars, Denmark & space.",
+      da: "25 spørgsmål om 2026 — sport, Eurovision, Oscars, Danmark & rummet.",
     },
     description: {
       en: "Celebrate the year that was! Four punchy rounds covering the 2026 World Cup, Winter Olympics, Danish election, Artemis II, Eurovision, and more.",
@@ -203,8 +203,8 @@ export const CURATED_QUIZZES: QuizSummary[] = [
       da: "Fredagsstamgæsten",
     },
     subtitle: {
-      en: "Fully playable! 4 rounds, 32 verified questions, real host voice.",
-      da: "Klar til spil! 4 runder, 32 rigtige spørgsmål og ægte værtsstemme.",
+      en: "Ready to play! 4 rounds and 32 questions.",
+      da: "Klar til spil! 4 runder og 32 spørgsmål.",
     },
     description: {
       en: "Our first complete playable quiz — general knowledge, Nordic quirks, pop & cinema, and a big-numbers finale.",

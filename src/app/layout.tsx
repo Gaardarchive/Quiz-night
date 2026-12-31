@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const THEME_BOOT_SCRIPT = `
 (function () {
   try {
-    var allowed = ["party", "computer", "sports", "rpg", "beaver"];
+    var allowed = ["party"];
     var saved = window.localStorage.getItem("quiz-night:henrik-id");
     var id = allowed.indexOf(saved) !== -1 ? saved : "party";
     document.documentElement.dataset.henrik = id;

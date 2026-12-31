@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { HenrikProvider } from "@/components/henrik/HenrikProvider";
+import { FeedbackWidget } from "@/components/layout/FeedbackWidget";
 import { LocaleLangSync } from "@/components/layout/LocaleLangSync";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -56,6 +57,9 @@ export default async function LocaleLayout({
 
           <SiteFooter dictionary={dictionary} />
         </div>
+        {process.env.NODE_ENV === "development" ? (
+          <FeedbackWidget locale={locale} />
+        ) : null}
       </QuizmasterProvider>
     </HenrikProvider>
   );

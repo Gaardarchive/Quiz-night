@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
-  Captions,
+  Check,
+  NotebookPen,
   Play,
   Plus,
   Trash2,
@@ -43,8 +44,6 @@ export function QuizSetupClient({
   const { henrik } = useHenrik();
   const {
     setDialogueCue,
-    captionsVisible,
-    toggleCaptions,
     speakText,
     volume,
     setVolume,
@@ -57,6 +56,7 @@ export function QuizSetupClient({
     quiz.recommendedTimer,
   );
   const [voiceTested, setVoiceTested] = useState(false);
+  const [paperReady, setPaperReady] = useState(false);
 
   const handleTeamChange = (index: number, value: string) => {
     setTeams((prev) => prev.map((name, i) => (i === index ? value : name)));
@@ -87,6 +87,7 @@ export function QuizSetupClient({
   };
 
   const handleStartQuiz = () => {
+    if (!paperReady) return;
     const cleanTeams = teams.map((t) => t.trim()).filter(Boolean);
     const finalTeams =
       cleanTeams.length > 0 ? cleanTeams : DEFAULT_TEAMS[locale];
@@ -95,7 +96,7 @@ export function QuizSetupClient({
       locale,
       teamNames: finalTeams,
       timerPreset,
-      subtitlesEnabled: captionsVisible,
+      subtitlesEnabled: true,
       voicePreviewEnabled: true,
       volume,
     });
@@ -202,22 +203,6 @@ export function QuizSetupClient({
               : "Test sound"}
         </button>
 
-        <button
-          type="button"
-          onClick={toggleCaptions}
-          className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
-            captionsVisible
-              ? "bg-violet/30 text-cream ring-1 ring-violet/60"
-              : "bg-pub-bg/65 text-cream-muted ring-1 ring-cream/12"
-          }`}
-        >
-          <Captions className="h-4 w-4" aria-hidden="true" />
-          {dictionary.setup.subtitlesLabel}:{" "}
-          {captionsVisible
-            ? dictionary.setup.onLabel
-            : dictionary.setup.offLabel}
-        </button>
-
         <div className="flex min-w-[140px] max-w-[190px] flex-1 items-center gap-2 pl-1">
           <Volume2 className="h-3.5 w-3.5 shrink-0 text-cream-muted/70" aria-hidden="true" />
           <input
@@ -242,14 +227,62 @@ export function QuizSetupClient({
       </div>
 
       {isPlayable ? (
-        <button
-          type="button"
-          onClick={handleStartQuiz}
-          className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-brass via-violet to-magenta px-8 py-4 text-lg font-bold text-pub-bg shadow-xl transition hover:scale-[1.01] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass"
-        >
-          <Play className="h-5 w-5 fill-pub-bg" aria-hidden="true" />
-          <span>{locale === "da" ? "Start Quizzen!" : "Start Quiz!"}</span>
-        </button>
+        <div className="space-y-4 border-t border-cream/8 pt-7">
+          <button
+            type="button"
+            role="checkbox"
+            aria-checked={paperReady}
+            onClick={() => setPaperReady((prev) => !prev)}
+            className={`flex w-full items-center gap-4 rounded-2xl p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+              paperReady
+                ? "bg-emerald-500/20 ring-2 ring-emerald-300/80"
+                : "border border-dashed border-brass/50 bg-brass/10 hover:bg-brass/15"
+            }`}
+          >
+            <span
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition ${
+                paperReady
+                  ? "bg-emerald-300 text-pub-bg shadow-sm"
+                  : "bg-pub-bg/70 ring-2 ring-brass/60"
+              }`}
+            >
+              {paperReady ? (
+                <Check className="h-4 w-4 stroke-[3]" aria-hidden="true" />
+              ) : null}
+            </span>
+
+            <span className="flex min-w-0 flex-1 items-center gap-3">
+              <NotebookPen
+                className={`h-5 w-5 shrink-0 ${
+                  paperReady ? "text-emerald-200" : "text-brass-soft"
+                }`}
+                aria-hidden="true"
+              />
+              <span>
+                <span className="block text-base font-bold text-cream">
+                  {locale === "da"
+                    ? "Papir og blyant klar!"
+                    : "Paper and pen ready!"}
+                </span>
+                <span className="block text-xs text-cream-muted">
+                  {locale === "da"
+                    ? "Sæt flueben for at starte — svarene skrives ned på papir."
+                    : "Tick to start — answers are written down on paper."}
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleStartQuiz}
+            disabled={!paperReady}
+            className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-brass via-violet to-magenta px-8 py-4 text-lg font-bold text-pub-bg shadow-xl transition hover:scale-[1.01] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:brightness-100"
+          >
+            <Play className="h-5 w-5 fill-pub-bg" aria-hidden="true" />
+            <span>{locale === "da" ? "Start Quizzen!" : "Start Quiz!"}</span>
+          </button>
+        </div>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-pub-bg/65 px-5 py-4 ring-1 ring-cream/10">
           <p className="text-sm text-cream-muted">

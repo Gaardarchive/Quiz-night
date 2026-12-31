@@ -190,7 +190,7 @@ export const en: Dictionary = {
     ordering: "Timeline",
   },
   footer: {
-    builtFor: "Quiz Night — made for big TVs & louder laughs.",
+    builtFor: "Big TVs and loud laughs",
     phaseLabel: "",
   },
 };

@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { PenLine, Play, Sparkles } from "lucide-react";
+import { Play, Sparkles } from "lucide-react";
 import { useHenrik } from "@/components/henrik/HenrikProvider";
 import type { Dictionary } from "@/i18n";
 import type { Locale } from "@/types/quizmaster";
+import { HowItWorksPanels } from "./HowItWorksPanels";
 
 interface HomeHeroClientProps {
   locale: Locale;
@@ -12,14 +13,14 @@ interface HomeHeroClientProps {
 }
 
 /**
- * Hero headline block that adapts its eyebrow badge and subtitle dynamically
- * to the currently selected Henrik while keeping layout and CTAs clean.
+ * Hero headline block that adapts its subtitle dynamically to the currently
+ * selected Henrik and features a 3-panel illustrated Party-Henrik storyboard.
  */
 export function HomeHeroClient({ locale, dictionary }: HomeHeroClientProps) {
   const { henrik } = useHenrik();
 
   return (
-    <section className="pt-2 lg:pt-10">
+    <section className="pt-2 lg:pt-8">
       <h1 className="max-w-2xl font-display text-5xl font-semibold leading-[1.03] tracking-tight text-cream sm:text-6xl xl:text-7xl">
         {dictionary.home.headline}
       </h1>
@@ -46,14 +47,7 @@ export function HomeHeroClient({ locale, dictionary }: HomeHeroClientProps) {
         </Link>
       </div>
 
-      <p className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-cream-muted/90">
-        <PenLine className="h-4 w-4 text-brass-soft" aria-hidden="true" />
-        <span>
-          {locale === "da"
-            ? "Alt I skal bruge, er papir og en kuglepen"
-            : "All you need is a paper and a pen"}
-        </span>
-      </p>
+      <HowItWorksPanels locale={locale} />
     </section>
   );
 }

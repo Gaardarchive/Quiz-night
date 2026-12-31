@@ -644,24 +644,6 @@ export function HenrikArtwork({
           </g>
         </svg>
       </div>
-
-      {/* Subtle audio glow equalizer when speaking */}
-      <div
-        aria-hidden="true"
-        className="absolute right-3.5 top-3.5 flex items-end gap-1 rounded-full bg-pub-bg/55 px-2.5 py-1.5 backdrop-blur-md"
-      >
-        {[0, 1, 2].map((bar) => (
-          <span
-            key={bar}
-            className="w-1 rounded-full transition-all duration-300"
-            style={{
-              height: expression === "speaking" && !reducedMotion ? (bar === 1 ? 16 : 12) : 6,
-              backgroundColor:
-                expression === "speaking" ? (bar === 1 ? t.accent : t.gold) : "rgba(255,255,255,0.35)",
-            }}
-          />
-        ))}
-      </div>
     </div>
   );
 }

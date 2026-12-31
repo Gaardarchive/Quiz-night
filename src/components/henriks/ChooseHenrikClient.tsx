@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, Sparkles, Volume2 } from "lucide-react";
+import { ArrowRight, Check, Lock, Sparkles, Volume2 } from "lucide-react";
 import { HenrikArtwork } from "@/components/henrik/HenrikArtwork";
-import { useHenrik } from "@/components/henrik/HenrikProvider";
+import { isHenrikUnlocked, useHenrik } from "@/components/henrik/HenrikProvider";
 import { useQuizmaster } from "@/components/quizmaster";
 import { buildVoiceClipKey } from "@/lib/voice";
 import { playSoundCheckChime } from "@/lib/audio";
@@ -50,6 +50,7 @@ export function ChooseHenrikClient({ locale }: ChooseHenrikClientProps) {
   const isSelected = previewHenrik.id === henrikId;
 
   const handleAuditionSelect = (id: HenrikId) => {
+    if (!isHenrikUnlocked(id)) return;
     stopSpeech();
     setPreviewId(id);
     setPreviewMood("welcoming");
@@ -76,6 +77,7 @@ export function ChooseHenrikClient({ locale }: ChooseHenrikClientProps) {
   };
 
   const handleChooseHenrik = (id: HenrikId) => {
+    if (!isHenrikUnlocked(id)) return;
     setPreviewId(id);
     selectHenrik(id);
     const chosen = allHenriks.find((item) => item.id === id);
@@ -101,8 +103,8 @@ export function ChooseHenrikClient({ locale }: ChooseHenrikClientProps) {
         </h1>
         <p className="mx-auto mt-3 max-w-lg text-lg text-cream-muted">
           {locale === "da"
-            ? "Vælg hvem der skal styre aftenens stil, humor og stemning."
-            : "Pick the host who sets tonight's style, humour, and vibe."}
+            ? "Vælg hvem der skal styre aftenen og sætte stemningen."
+            : "Pick who runs the night and sets the mood."}
         </p>
       </header>
 
@@ -190,37 +192,47 @@ export function ChooseHenrikClient({ locale }: ChooseHenrikClientProps) {
       {/* Clean Cast Strip */}
       <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {allHenriks.map((item) => {
+          const unlocked = isHenrikUnlocked(item.id);
           const active = item.id === henrikId;
           const previewing = item.id === previewId;
 
           return (
             <div
               key={item.id}
-              role="button"
-              tabIndex={0}
-              onClick={() => handleAuditionSelect(item.id)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  handleAuditionSelect(item.id);
-                }
-              }}
-              className={`group flex cursor-pointer flex-col overflow-hidden rounded-[2rem] p-4 text-left transition duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass ${
-                previewing
-                  ? "ring-2 ring-cream shadow-[0_24px_55px_rgba(0,0,0,0.5)]"
-                  : "ring-1 ring-cream/12 hover:ring-cream/35"
+              aria-disabled={!unlocked}
+              onClick={unlocked ? () => handleAuditionSelect(item.id) : undefined}
+              onKeyDown={
+                unlocked
+                  ? (e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleAuditionSelect(item.id);
+                      }
+                    }
+                  : undefined
+              }
+              role={unlocked ? "button" : undefined}
+              tabIndex={unlocked ? 0 : undefined}
+              className={`group flex flex-col overflow-hidden rounded-[2rem] p-4 text-left transition duration-300 ${
+                !unlocked
+                  ? "cursor-not-allowed opacity-70 ring-1 ring-cream/10"
+                  : previewing
+                    ? "cursor-pointer ring-2 ring-cream shadow-[0_24px_55px_rgba(0,0,0,0.5)] hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass"
+                    : "cursor-pointer ring-1 ring-cream/12 hover:-translate-y-1 hover:ring-cream/35 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass"
               }`}
               style={{
                 background: `linear-gradient(180deg, ${item.themeTokens.panel} 0%, ${item.themeTokens.bg} 100%)`,
               }}
             >
               <div className="relative">
-                <HenrikArtwork
-                  henrik={item}
-                  mood={active ? "impressed" : "welcoming"}
-                  placement="compact"
-                  label={item.name[locale]}
-                />
+                <div className={unlocked ? "" : "grayscale-[45%]"}>
+                  <HenrikArtwork
+                    henrik={item}
+                    mood={active ? "impressed" : "welcoming"}
+                    placement="compact"
+                    label={item.name[locale]}
+                  />
+                </div>
                 {active ? (
                   <span
                     className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-md"
@@ -232,41 +244,53 @@ export function ChooseHenrikClient({ locale }: ChooseHenrikClientProps) {
                     <Check className="h-3 w-3" aria-hidden="true" />
                     {locale === "da" ? "Aktiv" : "Active"}
                   </span>
+                ) : !unlocked ? (
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-pub-bg/85 px-2.5 py-1 text-[11px] font-semibold text-cream-muted shadow-md ring-1 ring-cream/15 backdrop-blur-sm">
+                    <Lock className="h-3 w-3" aria-hidden="true" />
+                    {locale === "da" ? "Kommer snart" : "Soon"}
+                  </span>
                 ) : null}
               </div>
 
-              <div className="mt-3.5 flex items-center justify-between gap-2 px-1">
-                <h3 className="font-display text-lg font-semibold text-cream">
-                  {item.shortName[locale]}
+              <div className="mt-3.5 flex flex-1 flex-col justify-between gap-3 px-1">
+                <h3 className="font-display text-base font-semibold leading-snug text-cream">
+                  {item.name[locale]}
                 </h3>
 
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleChooseHenrik(item.id);
-                  }}
-                  className="rounded-full px-3.5 py-1.5 text-xs font-bold transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-                  style={
-                    active
-                      ? {
-                          backgroundColor: "rgba(255,255,255,0.12)",
-                          color: item.themeTokens.cream,
-                        }
-                      : {
-                          backgroundColor: item.themeTokens.accent,
-                          color: item.themeTokens.bg,
-                        }
-                  }
-                >
-                  {active
-                    ? locale === "da"
-                      ? "Valgt"
-                      : "Active"
-                    : locale === "da"
-                      ? "Vælg"
-                      : "Pick"}
-                </button>
+                {unlocked ? (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleChooseHenrik(item.id);
+                    }}
+                    className="w-full rounded-full px-3.5 py-1.5 text-xs font-bold transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                    style={
+                      active
+                        ? {
+                            backgroundColor: "rgba(255,255,255,0.12)",
+                            color: item.themeTokens.cream,
+                          }
+                        : {
+                            backgroundColor: item.themeTokens.accent,
+                            color: item.themeTokens.bg,
+                          }
+                    }
+                  >
+                    {active
+                      ? locale === "da"
+                        ? "Valgt"
+                        : "Active"
+                      : locale === "da"
+                        ? "Vælg"
+                        : "Pick"}
+                  </button>
+                ) : (
+                  <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-cream/8 px-3 py-1.5 text-[11px] font-semibold text-cream-muted">
+                    <Lock className="h-3 w-3" aria-hidden="true" />
+                    <span>{locale === "da" ? "Låst" : "Locked"}</span>
+                  </span>
+                )}
               </div>
             </div>
           );

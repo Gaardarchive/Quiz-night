@@ -2,8 +2,8 @@ import { DEFAULT_MOOD_INDEX, type HenrikCharacterConfig } from "@/types/henrik";
 
 export const rpgHenrik: HenrikCharacterConfig = {
   id: "rpg",
-  name: { en: "RPG Henrik", da: "RPG-Henrik" },
-  shortName: { en: "RPG", da: "RPG" },
+  name: { en: "RPG Henrik", da: "Rollespils-Henrik" },
+  shortName: { en: "RPG Henrik", da: "Rollespils-Henrik" },
   role: { en: "Grand Quiz Wizard", da: "Store Quiz-troldmand" },
   tagline: {
     en: "Epic spells, royal purple robes, and maximum tavern drama.",

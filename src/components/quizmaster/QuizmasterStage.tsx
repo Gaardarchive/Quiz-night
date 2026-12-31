@@ -2,14 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Captions,
-  CaptionsOff,
-  RotateCcw,
-  Sparkles,
-  Volume2,
-  VolumeX,
-} from "lucide-react";
+import { RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useHenrik } from "@/components/henrik/HenrikProvider";
 import type { Dictionary } from "@/i18n";
@@ -36,11 +29,9 @@ export function QuizmasterStage({ dictionary }: QuizmasterStageProps) {
     locale,
     currentCue,
     animation,
-    captionsVisible,
     isMuted,
     voiceAvailability,
     replayCue,
-    toggleCaptions,
     toggleMute,
   } = useQuizmaster();
 
@@ -91,11 +82,9 @@ export function QuizmasterStage({ dictionary }: QuizmasterStageProps) {
             {henrik.name[locale]}
           </p>
 
-          {captionsVisible ? (
-            <p className="mx-auto mt-2.5 max-w-sm font-display text-lg leading-snug text-cream/95 sm:text-xl">
-              &ldquo;{line}&rdquo;
-            </p>
-          ) : null}
+          <p className="mx-auto mt-2.5 max-w-sm font-display text-lg leading-snug text-cream/95 sm:text-xl">
+            &ldquo;{line}&rdquo;
+          </p>
         </div>
 
         {/* Essential controls only */}
@@ -108,32 +97,6 @@ export function QuizmasterStage({ dictionary }: QuizmasterStageProps) {
             className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-pub-surface text-brass ring-1 ring-cream/12 transition hover:scale-105 hover:bg-pub-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
           >
             <RotateCcw className="h-4 w-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleCaptions}
-            aria-label={
-              captionsVisible
-                ? dictionary.quizmaster.captionsOn
-                : dictionary.quizmaster.captionsOff
-            }
-            title={
-              captionsVisible
-                ? dictionary.quizmaster.captionsOn
-                : dictionary.quizmaster.captionsOff
-            }
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
-              captionsVisible
-                ? "bg-pub-surface text-brass ring-cream/12 hover:bg-pub-elevated"
-                : "bg-pub-bg/70 text-cream-muted ring-cream/10 hover:text-cream"
-            }`}
-          >
-            {captionsVisible ? (
-              <Captions className="h-4 w-4" />
-            ) : (
-              <CaptionsOff className="h-4 w-4" />
-            )}
           </button>
 
           <button

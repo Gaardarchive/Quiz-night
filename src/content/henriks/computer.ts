@@ -2,8 +2,8 @@ import { DEFAULT_MOOD_INDEX, type HenrikCharacterConfig } from "@/types/henrik";
 
 export const computerHenrik: HenrikCharacterConfig = {
   id: "computer",
-  name: { en: "Computer Henrik", da: "Computer-Henrik" },
-  shortName: { en: "Computer", da: "Computer" },
+  name: { en: "IT Henrik", da: "IT-Henrik" },
+  shortName: { en: "IT Henrik", da: "IT-Henrik" },
   role: { en: "Chief Quiz Algorithm", da: "Chef-quizalgoritme" },
   tagline: {
     en: "Geeky, sharp, and convinced he already ran the math.",

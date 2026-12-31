@@ -55,13 +55,19 @@ export function QuizCard({
         className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-magenta/20 blur-2xl transition duration-500 group-hover:scale-125"
       />
 
-      <div className="relative">
+      <div className="relative min-w-0">
         <p className="text-xs font-semibold tracking-[0.16em] text-brass-soft uppercase">
           {quiz.vibeTag[locale]}
         </p>
 
-        <h3 className="mt-2.5 font-display text-3xl font-semibold leading-tight tracking-tight text-cream">
-          {quiz.title[locale]}
+        <h3
+          lang={locale}
+          className="mt-2.5 break-words font-display text-[1.4rem] font-semibold leading-tight tracking-tight text-cream sm:text-[1.55rem] xl:text-[1.7rem]"
+        >
+          {quiz.title[locale].replace(
+            "Fredagsstamgæsten",
+            "Fredags\u00ADstamgæsten",
+          )}
         </h3>
 
         <p className="mt-2.5 text-base leading-relaxed text-cream-muted">

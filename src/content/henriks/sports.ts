@@ -3,7 +3,7 @@ import { DEFAULT_MOOD_INDEX, type HenrikCharacterConfig } from "@/types/henrik";
 export const sportsHenrik: HenrikCharacterConfig = {
   id: "sports",
   name: { en: "Sports Henrik", da: "Sports-Henrik" },
-  shortName: { en: "Sports", da: "Sport" },
+  shortName: { en: "Sports Henrik", da: "Sports-Henrik" },
   role: { en: "Coach & Commentator", da: "Træner & Kommentator" },
   tagline: {
     en: "Big stadium energy, whistle ready, zero indoor voice.",

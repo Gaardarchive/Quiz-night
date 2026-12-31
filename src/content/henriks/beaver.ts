@@ -3,7 +3,7 @@ import { DEFAULT_MOOD_INDEX, type HenrikCharacterConfig } from "@/types/henrik";
 export const beaverHenrik: HenrikCharacterConfig = {
   id: "beaver",
   name: { en: "Beaver Henrik", da: "Bæver-Henrik" },
-  shortName: { en: "Beaver", da: "Bæver" },
+  shortName: { en: "Beaver Henrik", da: "Bæver-Henrik" },
   role: { en: "Master Dam Builder", da: "Mester-dæmningsbygger" },
   tagline: {
     en: "Cheeky woodland charm, cozy forest vibes, and big teeth.",

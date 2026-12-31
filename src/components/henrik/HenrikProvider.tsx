@@ -18,6 +18,13 @@ import {
 import type { HenrikCharacterConfig, HenrikId } from "@/types/henrik";
 
 const STORAGE_KEY = "quiz-night:henrik-id";
+export const UNLOCKED_HENRIK_IDS: ReadonlySet<HenrikId> = new Set<HenrikId>([
+  "party",
+]);
+
+export function isHenrikUnlocked(id: HenrikId): boolean {
+  return UNLOCKED_HENRIK_IDS.has(id);
+}
 
 const listeners = new Set<() => void>();
 
@@ -36,7 +43,7 @@ function subscribe(callback: () => void) {
 function getClientSnapshot(): HenrikId {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved && isHenrikId(saved)) {
+    if (saved && isHenrikId(saved) && isHenrikUnlocked(saved)) {
       return saved;
     }
   } catch {
@@ -97,6 +104,7 @@ export function HenrikProvider({ children }: { children: ReactNode }) {
   }, [henrik]);
 
   const selectHenrik = useCallback((id: HenrikId) => {
+    if (!isHenrikUnlocked(id)) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, id);
     } catch {
