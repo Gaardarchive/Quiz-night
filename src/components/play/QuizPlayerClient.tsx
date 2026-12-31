@@ -10,12 +10,14 @@ import {
   Check,
   Eye,
   Minus,
+  NotebookPen,
   Pause,
   PenLine,
   Play,
   Plus,
   RotateCcw,
   Trophy,
+  Tv,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -698,13 +700,39 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
                 {totalQuestions} {locale === "da" ? "spørgsmål" : "questions"}
               </p>
 
-              <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-cream/8 px-4 py-1.5 text-sm font-medium text-brass-soft ring-1 ring-cream/10">
-                <PenLine className="h-4 w-4" aria-hidden="true" />
-                <span>
-                  {locale === "da"
-                    ? "Alt I skal bruge, er papir og en kuglepen"
-                    : "All you need is a paper and a pen"}
-                </span>
+              <div className="mx-auto mt-6 grid w-full max-w-xl grid-cols-3 gap-3">
+                <div className="flex flex-col items-center gap-2 rounded-2xl bg-pub-bg/55 px-3 py-4 ring-1 ring-cream/10">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-cream/10 text-brass-soft">
+                    <Tv className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="text-xs font-semibold leading-snug text-cream sm:text-sm">
+                    {locale === "da" ? "Følg med" : "Watch"}
+                  </span>
+                </div>
+
+                <div className="flex flex-col items-center gap-2 rounded-2xl bg-brass/15 px-3 py-4 ring-1 ring-brass/40">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brass text-pub-bg">
+                    <PenLine className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="text-xs font-bold leading-snug text-cream sm:text-sm">
+                    {locale === "da" ? "Skriv på papir" : "Write on paper"}
+                  </span>
+                </div>
+
+                <div className="flex flex-col items-center gap-2 rounded-2xl bg-pub-bg/55 px-3 py-4 ring-1 ring-cream/10">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-cream/10 text-brass-soft">
+                    <Eye className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="text-xs font-semibold leading-snug text-cream sm:text-sm">
+                    {locale === "da" ? "Vis svar" : "Reveal answer"}
+                  </span>
+                </div>
+              </div>
+
+              <p className="mt-4 text-xs font-medium text-cream-muted/85">
+                {locale === "da"
+                  ? "Intet klik på svarene — find bare papir og blyant frem!"
+                  : "No clicking answers — just grab paper and a pen!"}
               </p>
 
               <div className="mt-7 flex flex-wrap justify-center gap-2">
@@ -867,12 +895,12 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
                       return (
                         <div
                           key={opt.id}
-                          className={`flex items-center gap-4 rounded-2xl px-5 py-4 transition ${
+                          className={`flex cursor-default select-none items-center gap-4 rounded-2xl px-5 py-4 transition ${
                             isCorrect
                               ? "bg-emerald-500/25 ring-2 ring-emerald-300 text-cream"
                               : isDimmed
                                 ? "bg-pub-bg/40 text-cream-muted/55 ring-1 ring-cream/8"
-                                : "bg-pub-bg/70 text-cream ring-1 ring-cream/12"
+                                : "border border-dashed border-cream/20 bg-pub-bg/50 text-cream"
                           }`}
                         >
                           <span
@@ -907,12 +935,12 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
                       return (
                         <div
                           key={String(choice.value)}
-                          className={`rounded-2xl px-6 py-5 text-center font-display text-2xl font-semibold transition ${
+                          className={`cursor-default select-none rounded-2xl px-6 py-5 text-center font-display text-2xl font-semibold transition ${
                             isCorrect
                               ? "bg-emerald-500/25 text-cream ring-2 ring-emerald-300"
                               : isDimmed
                                 ? "bg-pub-bg/40 text-cream-muted/50 ring-1 ring-cream/8"
-                                : "bg-pub-bg/70 text-cream ring-1 ring-cream/12"
+                                : "border border-dashed border-cream/20 bg-pub-bg/50 text-cream"
                           }`}
                         >
                           {choice.label}
@@ -922,17 +950,28 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
                   </div>
                 ) : null}
 
-                {phase === "question" &&
-                (currentQuestion.format === "open_answer" ||
-                  currentQuestion.format === "numerical") ? (
-                  <div className="mt-7 rounded-2xl border border-dashed border-cream/15 bg-pub-bg/40 px-6 py-5 text-center text-base text-cream-muted">
-                    {currentQuestion.format === "numerical"
-                      ? locale === "da"
-                        ? "Skriv jeres gæt ned"
-                        : "Write down your number"
-                      : locale === "da"
-                        ? "Skriv jeres svar ned"
-                        : "Write down your answer"}
+                {phase === "question" ? (
+                  <div className="mt-7 flex items-center justify-center gap-3 rounded-2xl border border-dashed border-brass/35 bg-brass/10 px-5 py-4 text-center">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brass text-pub-bg">
+                      <NotebookPen className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <p className="text-sm font-semibold text-cream sm:text-base">
+                      {currentQuestion.format === "multiple_choice"
+                        ? locale === "da"
+                          ? "Skriv A, B, C eller D på papir — ikke klik her"
+                          : "Write A, B, C or D on paper — don't click"
+                        : currentQuestion.format === "true_false"
+                          ? locale === "da"
+                            ? "Skriv Sandt eller Falsk på papir"
+                            : "Write True or False on paper"
+                          : currentQuestion.format === "numerical"
+                            ? locale === "da"
+                              ? "Skriv jeres bedste gæt på papir"
+                              : "Write your closest number on paper"
+                            : locale === "da"
+                              ? "Skriv jeres svar på papir"
+                              : "Write your answer on paper"}
+                    </p>
                   </div>
                 ) : null}
 
@@ -1185,6 +1224,17 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
               <p className="font-display text-2xl font-semibold text-cream">
                 {henrik.name[locale]}
               </p>
+
+              {phase === "question" ? (
+                <div className="mx-auto mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-brass/18 px-3.5 py-1 text-xs font-bold text-brass-soft ring-1 ring-brass/35">
+                  <NotebookPen className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>
+                    {locale === "da"
+                      ? "Papir & blyant frem!"
+                      : "Paper & pen out!"}
+                  </span>
+                </div>
+              ) : null}
 
               {captionsVisible ? (
                 <p className="mt-2.5 text-base leading-relaxed text-cream/95">
