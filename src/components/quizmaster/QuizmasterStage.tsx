@@ -24,7 +24,7 @@ export function QuizmasterStage({ dictionary }: QuizmasterStageProps) {
   const isHomePage = /^\/(en|da)\/?$/.test(pathname);
   const isSelectionPage = /^\/(en|da)\/henriks\/?$/.test(pathname);
   const isPlayPage = /^\/(en|da)\/quizzes\/[^/]+\/play\/?$/.test(pathname);
-  const isLiveRoomOrJoin = /^\/(en|da)\/(join|room|create|custom)(\/|$)/.test(pathname);
+  const isLiveRoomOrJoin = /^\/(en|da)\/(join|room|create|custom|tv)(\/|$)/.test(pathname);
 
   const {
     locale,
