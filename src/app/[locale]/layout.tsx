@@ -47,10 +47,10 @@ export default async function LocaleLayout({
     <HenrikProvider>
       <QuizmasterProvider locale={locale}>
         <LocaleLangSync locale={locale} />
-        <div className="flex min-h-screen flex-col">
+        <div className="flex min-h-screen flex-col overflow-x-clip">
           <SiteHeader locale={locale} dictionary={dictionary} />
 
-          <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col-reverse gap-10 px-5 py-8 sm:px-8 lg:flex-row lg:items-start lg:gap-14 lg:px-12 lg:py-12">
+          <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-10 px-4 py-6 sm:px-8 sm:py-8 lg:flex-row lg:items-start lg:gap-14 lg:px-12 lg:py-12">
             <main className="min-w-0 flex-1">{children}</main>
             <QuizmasterStage dictionary={dictionary} />
           </div>
