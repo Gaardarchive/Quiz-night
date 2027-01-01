@@ -24,6 +24,7 @@ export function QuizmasterStage({ dictionary }: QuizmasterStageProps) {
   const isHomePage = /^\/(en|da)\/?$/.test(pathname);
   const isSelectionPage = /^\/(en|da)\/henriks\/?$/.test(pathname);
   const isPlayPage = /^\/(en|da)\/quizzes\/[^/]+\/play\/?$/.test(pathname);
+  const isLiveRoomOrJoin = /^\/(en|da)\/(join|room)(\/|$)/.test(pathname);
 
   const {
     locale,
@@ -45,7 +46,7 @@ export function QuizmasterStage({ dictionary }: QuizmasterStageProps) {
     return () => media.removeEventListener("change", update);
   }, []);
 
-  if (isSelectionPage || isPlayPage) {
+  if (isSelectionPage || isPlayPage || isLiveRoomOrJoin) {
     return null;
   }
 

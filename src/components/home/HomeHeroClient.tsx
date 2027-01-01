@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Play, Sparkles } from "lucide-react";
+import { Play, Smartphone } from "lucide-react";
 import { useHenrik } from "@/components/henrik/HenrikProvider";
 import type { Dictionary } from "@/i18n";
 import type { Locale } from "@/types/quizmaster";
@@ -13,8 +13,7 @@ interface HomeHeroClientProps {
 }
 
 /**
- * Hero headline block that adapts its subtitle dynamically to the currently
- * selected Henrik and features a 3-panel illustrated Party-Henrik storyboard.
+ * Hero headline block centered around the live, Henrik-hosted mobile quiz concept.
  */
 export function HomeHeroClient({ locale, dictionary }: HomeHeroClientProps) {
   const { henrik } = useHenrik();
@@ -35,15 +34,15 @@ export function HomeHeroClient({ locale, dictionary }: HomeHeroClientProps) {
           className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-brass via-violet to-magenta px-8 py-4 text-base font-bold text-pub-bg shadow-xl transition hover:scale-[1.02] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass sm:text-lg"
         >
           <Play className="h-5 w-5 fill-pub-bg" aria-hidden="true" />
-          <span>{dictionary.home.primaryCta}</span>
+          <span>{locale === "da" ? "Start en quiz" : "Host a Quiz"}</span>
         </Link>
 
         <Link
-          href={`/${locale}/henriks`}
+          href={`/${locale}/join`}
           className="inline-flex items-center gap-2 rounded-full bg-cream/10 px-6 py-4 text-base font-semibold text-cream ring-1 ring-cream/15 transition hover:bg-cream/18 hover:text-brass-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass"
         >
-          <Sparkles className="h-4 w-4 text-brass" aria-hidden="true" />
-          <span>{dictionary.home.secondaryCta}</span>
+          <Smartphone className="h-4 w-4 text-brass" aria-hidden="true" />
+          <span>{locale === "da" ? "Deltag med kode" : "Join with Code"}</span>
         </Link>
       </div>
 

@@ -247,40 +247,61 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
     });
   }, [captionText, hostMood, speakText]);
 
-  // Automatic countdown timer during active questions (including time-up reaction).
+  const revealAnswer = useCallback(() => {
+    stopSpeech();
+    setIsPaused(true);
+    setPhase("reveal");
+    playSoundCheckChime(henrik.audioProfile);
+
+    const reaction = getRevealReaction(
+      henrik,
+      locale,
+      globalQuestionNumber - 1,
+      currentQuestion.hostReaction?.[locale],
+      currentQuestion.reactionMood,
+    );
+
+    const spokenReveal = `${
+      locale === "da" ? "Det rigtige svar er" : "The correct answer is"
+    }: ${currentQuestion.answerText[locale]}. ${reaction.text}`;
+
+    say(
+      spokenReveal,
+      reaction.mood,
+      buildVoiceClipKey(henrik.id, locale, quiz.slug, `${currentQuestion.id}-reveal`),
+    );
+  }, [
+    currentQuestion.answerText,
+    currentQuestion.hostReaction,
+    currentQuestion.id,
+    currentQuestion.reactionMood,
+    globalQuestionNumber,
+    henrik,
+    locale,
+    quiz.slug,
+    say,
+    stopSpeech,
+  ]);
+
+  // Automatic countdown timer during active questions; reveals the answer automatically at 0s.
   useEffect(() => {
-    if (phase !== "question" || isPaused || secondsLeft <= 0) {
+    if (phase !== "question" || isPaused) {
       return undefined;
     }
 
+    if (secondsLeft <= 0) {
+      const id = window.setTimeout(() => {
+        revealAnswer();
+      }, 0);
+      return () => window.clearTimeout(id);
+    }
+
     const id = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        const next = Math.max(0, prev - 1);
-        if (next === 0) {
-          playSoundCheckChime(henrik.audioProfile);
-          const timeUpLine =
-            henrik.id === "party"
-              ? locale === "da"
-                ? "Tiden er gået, skat! Kuglepennene ned — klar til afsløringen?"
-                : "Time's up, darling! Pens down — ready for the reveal?"
-              : locale === "da"
-                ? "Tiden er gået! Kuglepennene ned — lad os se svaret."
-                : "Time is up! Pens down — let's reveal the answer.";
-          // Queue speech/caption outside the pure state updater tick.
-          window.setTimeout(() => {
-            say(
-              timeUpLine,
-              "skeptical",
-              buildVoiceClipKey(henrik.id, locale, "host", "timeUp"),
-            );
-          }, 0);
-        }
-        return next;
-      });
+      setSecondsLeft((prev) => Math.max(0, prev - 1));
     }, 1000);
 
     return () => window.clearInterval(id);
-  }, [henrik.audioProfile, henrik.id, isPaused, locale, phase, say, secondsLeft]);
+  }, [isPaused, phase, revealAnswer, secondsLeft]);
 
   const enterRoundIntro = useCallback(
     (nextRoundIdx: number) => {
@@ -349,42 +370,6 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
     },
     [buildQuestionSpeech, durationSeconds, henrik.id, locale, quiz.rounds, quiz.slug, say, stopSpeech],
   );
-
-  const revealAnswer = useCallback(() => {
-    stopSpeech();
-    setIsPaused(true);
-    setPhase("reveal");
-    playSoundCheckChime(henrik.audioProfile);
-
-    const reaction = getRevealReaction(
-      henrik,
-      locale,
-      globalQuestionNumber - 1,
-      currentQuestion.hostReaction?.[locale],
-      currentQuestion.reactionMood,
-    );
-
-    const spokenReveal = `${
-      locale === "da" ? "Det rigtige svar er" : "The correct answer is"
-    }: ${currentQuestion.answerText[locale]}. ${reaction.text}`;
-
-    say(
-      spokenReveal,
-      reaction.mood,
-      buildVoiceClipKey(henrik.id, locale, quiz.slug, `${currentQuestion.id}-reveal`),
-    );
-  }, [
-    currentQuestion.answerText,
-    currentQuestion.hostReaction,
-    currentQuestion.id,
-    currentQuestion.reactionMood,
-    globalQuestionNumber,
-    henrik,
-    locale,
-    quiz.slug,
-    say,
-    stopSpeech,
-  ]);
 
   const goPreviousQuestion = useCallback(() => {
     if (questionIdx > 0) {
@@ -556,6 +541,19 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
     () => [...teams].sort((a, b) => b.score - a.score),
     [teams],
   );
+
+  // Competition rank per team (tied teams share the same rank), so rows stay fixed while ranks update.
+  const teamRanks = useMemo(() => {
+    const ranks: Record<string, number> = {};
+    sortedTeams.forEach((team, idx) => {
+      if (idx > 0 && team.score === sortedTeams[idx - 1].score) {
+        ranks[team.id] = ranks[sortedTeams[idx - 1].id];
+      } else {
+        ranks[team.id] = idx + 1;
+      }
+    });
+    return ranks;
+  }, [sortedTeams]);
 
   const timerProgress = Math.max(0, Math.min(100, (secondsLeft / durationSeconds) * 100));
   const timerUrgent = phase === "question" && secondsLeft <= 5 && secondsLeft > 0;
@@ -1059,14 +1057,14 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
                 </h2>
 
                 <div className="mt-6 space-y-3">
-                  {sortedTeams.map((team, idx) => (
+                  {teams.map((team) => (
                     <div
                       key={team.id}
                       className="flex items-center justify-between gap-4 rounded-2xl bg-pub-bg/75 px-5 py-4 ring-1 ring-cream/12"
                     >
                       <div className="flex items-center gap-4">
-                        <span className="font-display text-2xl font-semibold text-brass tabular-nums">
-                          {idx + 1}.
+                        <span className="min-w-[2.2rem] font-display text-2xl font-semibold text-brass tabular-nums">
+                          {teamRanks[team.id]}.
                         </span>
                         <span className="text-xl font-semibold text-cream">
                           {team.name}
@@ -1231,7 +1229,7 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
                 {locale === "da" ? "Pointtavle" : "Scoreboard"}
               </p>
               <div className="mt-3 space-y-2">
-                {sortedTeams.map((team) => (
+                {teams.map((team) => (
                   <div
                     key={team.id}
                     className="flex items-center justify-between gap-2 rounded-xl bg-pub-bg/60 px-3.5 py-2"

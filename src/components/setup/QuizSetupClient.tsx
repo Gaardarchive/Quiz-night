@@ -8,15 +8,18 @@ import {
   NotebookPen,
   Play,
   Plus,
+  Smartphone,
   Trash2,
   Volume2,
 } from "lucide-react";
 import { useHenrik } from "@/components/henrik/HenrikProvider";
 import type { Dictionary } from "@/i18n";
 import { playSoundCheckChime } from "@/lib/audio";
+import { createRoom } from "@/lib/rooms";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { buildVoiceClipKey } from "@/lib/voice";
 import { saveQuizSetup } from "@/lib/quizSession";
-import type { QuizSummary, TimerPreset } from "@/types/quiz";
+import { TIMER_SECONDS, type QuizSummary, type TimerPreset } from "@/types/quiz";
 import type { Locale } from "@/types/quizmaster";
 import { useQuizmaster } from "@/components/quizmaster";
 
@@ -57,6 +60,42 @@ export function QuizSetupClient({
   );
   const [voiceTested, setVoiceTested] = useState(false);
   const [paperReady, setPaperReady] = useState(false);
+  const [creatingRoom, setCreatingRoom] = useState(false);
+  const [liveError, setLiveError] = useState<string | null>(null);
+  const supabaseReady = isSupabaseConfigured();
+
+  const handleStartLiveRoom = async () => {
+    setLiveError(null);
+    if (!supabaseReady) {
+      setLiveError(
+        locale === "da"
+          ? "Indsæt NEXT_PUBLIC_SUPABASE_URL og NEXT_PUBLIC_SUPABASE_ANON_KEY i .env.local og genstart serveren for at starte live-rum."
+          : "Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local and restart the server to start live rooms.",
+      );
+      return;
+    }
+    setCreatingRoom(true);
+    try {
+      const room = await createRoom({
+        quizSlug: quiz.slug,
+        locale,
+        henrikId: henrik.id,
+        timerSeconds: TIMER_SECONDS[timerPreset],
+      });
+      router.push(`/${locale}/room/${room.code}/tv`);
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : typeof err === "object" && err !== null && "message" in err
+            ? String((err as { message: unknown }).message)
+            : locale === "da"
+              ? "Kunne ikke oprette live-rum."
+              : "Could not create live room.";
+      setLiveError(msg);
+      setCreatingRoom(false);
+    }
+  };
 
   const handleTeamChange = (index: number, value: string) => {
     setTeams((prev) => prev.map((name, i) => (i === index ? value : name)));
@@ -113,50 +152,8 @@ export function QuizSetupClient({
 
   return (
     <section className="space-y-8 rounded-[2rem] bg-pub-panel/80 p-7 shadow-[0_24px_60px_rgba(0,0,0,0.35)] ring-1 ring-cream/12 sm:p-9">
-      {/* Teams */}
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-2xl font-semibold text-cream">
-            {dictionary.setup.teamsLabel}
-          </h2>
-          <button
-            type="button"
-            onClick={handleAddTeam}
-            disabled={teams.length >= 8}
-            className="inline-flex items-center gap-1.5 rounded-full bg-cream/10 px-4 py-2 text-xs font-semibold text-brass-soft transition hover:bg-cream/18 disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-          >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            {dictionary.setup.addTeam}
-          </button>
-        </div>
-
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          {teams.map((team, index) => (
-            <div key={index} className="flex items-center gap-2">
-              <input
-                type="text"
-                value={team}
-                onChange={(e) => handleTeamChange(index, e.target.value)}
-                placeholder={`${dictionary.setup.teamPlaceholder} ${index + 1}`}
-                aria-label={`${dictionary.setup.teamPlaceholder} ${index + 1}`}
-                className="h-12 flex-1 rounded-2xl bg-pub-bg/75 px-4 text-base text-cream ring-1 ring-cream/12 placeholder:text-cream-muted/45 focus:outline-none focus:ring-2 focus:ring-magenta"
-              />
-              <button
-                type="button"
-                onClick={() => handleRemoveTeam(index)}
-                disabled={teams.length <= 1}
-                aria-label={dictionary.setup.removeTeam}
-                className="flex h-12 w-11 shrink-0 items-center justify-center rounded-2xl bg-pub-bg/55 text-cream-muted transition hover:text-magenta disabled:opacity-25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-              >
-                <Trash2 className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* Pace */}
-      <div className="border-t border-cream/8 pt-7">
+      <div>
         <h3 className="font-display text-2xl font-semibold text-cream">
           {dictionary.setup.timerLabel}
         </h3>
@@ -227,61 +224,137 @@ export function QuizSetupClient({
       </div>
 
       {isPlayable ? (
-        <div className="space-y-4 border-t border-cream/8 pt-7">
-          <button
-            type="button"
-            role="checkbox"
-            aria-checked={paperReady}
-            onClick={() => setPaperReady((prev) => !prev)}
-            className={`flex w-full items-center gap-4 rounded-2xl p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
-              paperReady
-                ? "bg-emerald-500/20 ring-2 ring-emerald-300/80"
-                : "border border-dashed border-brass/50 bg-brass/10 hover:bg-brass/15"
-            }`}
-          >
-            <span
-              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition ${
-                paperReady
-                  ? "bg-emerald-300 text-pub-bg shadow-sm"
-                  : "bg-pub-bg/70 ring-2 ring-brass/60"
-              }`}
+        <div className="space-y-6 border-t border-cream/8 pt-7">
+          {/* Primary mode: Live with phones (QR + auto scoring) */}
+          <div className="space-y-2.5">
+            <button
+              type="button"
+              disabled={creatingRoom}
+              onClick={() => void handleStartLiveRoom()}
+              className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-brass via-violet to-magenta px-8 py-4 text-lg font-bold text-pub-bg shadow-xl transition hover:scale-[1.01] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass disabled:opacity-50"
             >
-              {paperReady ? (
-                <Check className="h-4 w-4 stroke-[3]" aria-hidden="true" />
-              ) : null}
-            </span>
-
-            <span className="flex min-w-0 flex-1 items-center gap-3">
-              <NotebookPen
-                className={`h-5 w-5 shrink-0 ${
-                  paperReady ? "text-emerald-200" : "text-brass-soft"
-                }`}
-                aria-hidden="true"
-              />
+              <Smartphone className="h-5 w-5" aria-hidden="true" />
               <span>
-                <span className="block text-base font-bold text-cream">
+                {creatingRoom
+                  ? locale === "da"
+                    ? "Opretter live-rum…"
+                    : "Creating live room…"
+                  : locale === "da"
+                    ? "Start live med mobiler"
+                    : "Start Live with Phones"}
+              </span>
+            </button>
+            <p className="text-center text-xs text-cream-muted">
+              {locale === "da"
+                ? "TV'et viser QR-kode · spillerne skriver navn · automatisk pointtælling"
+                : "TV shows QR code · players enter names · automatic scoring"}
+            </p>
+            {liveError ? (
+              <p className="rounded-xl bg-magenta/15 px-4 py-2.5 text-center text-xs font-medium text-magenta-soft ring-1 ring-magenta/35">
+                {liveError}
+              </p>
+            ) : null}
+          </div>
+
+          {/* Optional secondary mode: Classic Paper & Pen */}
+          <details className="rounded-2xl bg-pub-bg/45 p-4 ring-1 ring-cream/10">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-cream-muted hover:text-cream">
+              <span className="inline-flex items-center gap-2">
+                <NotebookPen className="h-4 w-4 text-brass-soft" aria-hidden="true" />
+                {locale === "da"
+                  ? "Eller spil klassisk med papir & blyant"
+                  : "Or play classic with paper & pen"}
+              </span>
+              <span className="text-xs text-cream-muted/70">▾</span>
+            </summary>
+
+            <div className="mt-4 space-y-4">
+              {/* Classic mode teams (only shown when choosing paper & pen) */}
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-lg font-semibold text-cream">
+                    {dictionary.setup.teamsLabel}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={handleAddTeam}
+                    disabled={teams.length >= 8}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-cream/10 px-3.5 py-1.5 text-xs font-semibold text-brass-soft transition hover:bg-cream/18 disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                  >
+                    <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                    {dictionary.setup.addTeam}
+                  </button>
+                </div>
+
+                <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                  {teams.map((team, index) => (
+                    <div key={index} className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={team}
+                        onChange={(e) => handleTeamChange(index, e.target.value)}
+                        placeholder={`${dictionary.setup.teamPlaceholder} ${index + 1}`}
+                        aria-label={`${dictionary.setup.teamPlaceholder} ${index + 1}`}
+                        className="h-11 flex-1 rounded-xl bg-pub-bg/80 px-3.5 text-sm text-cream ring-1 ring-cream/12 placeholder:text-cream-muted/45 focus:outline-none focus:ring-2 focus:ring-magenta"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveTeam(index)}
+                        disabled={teams.length <= 1}
+                        aria-label={dictionary.setup.removeTeam}
+                        className="flex h-11 w-10 shrink-0 items-center justify-center rounded-xl bg-pub-bg/60 text-cream-muted transition hover:text-magenta disabled:opacity-25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                      >
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={paperReady}
+                onClick={() => setPaperReady((prev) => !prev)}
+                className={`flex w-full items-center gap-4 rounded-2xl p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+                  paperReady
+                    ? "bg-emerald-500/20 ring-2 ring-emerald-300/80"
+                    : "border border-dashed border-brass/50 bg-brass/10 hover:bg-brass/15"
+                }`}
+              >
+                <span
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition ${
+                    paperReady
+                      ? "bg-emerald-300 text-pub-bg shadow-sm"
+                      : "bg-pub-bg/70 ring-2 ring-brass/60"
+                  }`}
+                >
+                  {paperReady ? (
+                    <Check className="h-4 w-4 stroke-[3]" aria-hidden="true" />
+                  ) : null}
+                </span>
+                <span className="block text-sm font-bold text-cream">
                   {locale === "da"
                     ? "Papir og blyant klar!"
                     : "Paper and pen ready!"}
                 </span>
-                <span className="block text-xs text-cream-muted">
-                  {locale === "da"
-                    ? "Sæt flueben for at starte — svarene skrives ned på papir."
-                    : "Tick to start — answers are written down on paper."}
-                </span>
-              </span>
-            </span>
-          </button>
+              </button>
 
-          <button
-            type="button"
-            onClick={handleStartQuiz}
-            disabled={!paperReady}
-            className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-brass via-violet to-magenta px-8 py-4 text-lg font-bold text-pub-bg shadow-xl transition hover:scale-[1.01] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:brightness-100"
-          >
-            <Play className="h-5 w-5 fill-pub-bg" aria-hidden="true" />
-            <span>{locale === "da" ? "Start Quizzen!" : "Start Quiz!"}</span>
-          </button>
+              <button
+                type="button"
+                onClick={handleStartQuiz}
+                disabled={!paperReady}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-cream/12 px-6 py-3.5 text-sm font-bold text-cream transition hover:bg-cream/20 disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                <Play className="h-4 w-4 fill-cream" aria-hidden="true" />
+                <span>
+                  {locale === "da"
+                    ? "Start klassisk quiz"
+                    : "Start Classic Quiz"}
+                </span>
+              </button>
+            </div>
+          </details>
         </div>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-pub-bg/65 px-5 py-4 ring-1 ring-cream/10">

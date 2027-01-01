@@ -16,9 +16,11 @@
     "generate:ny2026": "node scripts/generate-new-years-2026-audio.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "@vercel/analytics": "^2.0.1",
     "lucide-react": "^1.97.0",
     "next": "16.5.3",
+    "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

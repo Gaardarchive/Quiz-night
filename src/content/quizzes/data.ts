@@ -39,8 +39,8 @@ export const CURATED_QUIZZES: QuizSummary[] = [
       id: "pitch-bravo-badminton-brands",
       mood: "impressed",
       text: {
-        en: "Reality drama, flying feathers, and billion-dollar logos! All you need is a paper and a pen.",
-        da: "Reality-drama, flyvende fjer og milliardstore logoer! Alt I skal bruge, er papir og en kuglepen.",
+        en: "Reality drama, flying feathers, and billion-dollar logos! Scan in, play live, and let Henrik keep score.",
+        da: "Reality-drama, flyvende fjer og milliardstore logoer! Scan ind, spil live og lad Henrik tælle pointene.",
       },
       stageNote: {
         en: "Serves a dramatic invisible smash.",
