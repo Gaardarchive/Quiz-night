@@ -555,7 +555,11 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
                   )}
                 </div>
                 <p className="mt-4 text-sm text-cream-muted">
-                  gaardarchive.dk/join
+                  {joinUrl
+                    ? `${new URL(joinUrl).host}/join`
+                    : locale === "en"
+                      ? "gaardarchive.com/join"
+                      : "gaardarchive.dk/join"}
                 </p>
                 <p className="mt-1 font-display text-5xl font-bold tracking-[0.2em] text-brass tabular-nums">
                   {code}

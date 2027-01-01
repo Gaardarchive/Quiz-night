@@ -102,13 +102,14 @@ function MiniHenrik({
  * 3) Answer live on your phone — Henrik runs the show & counts the points!
  */
 export function HowItWorksPanels({ locale }: HowItWorksPanelsProps) {
+  const hostDomain = locale === "en" ? "gaardarchive.com" : "gaardarchive.dk";
   const captions =
     locale === "da"
       ? [
           {
             num: "1",
             title: "Åbn på TV'et",
-            sub: "Åbn browseren på dit TV og gå til gaardarchive.dk",
+            sub: `Åbn browseren på dit TV og gå til ${hostDomain}/tv`,
           },
           {
             num: "2",
@@ -125,7 +126,7 @@ export function HowItWorksPanels({ locale }: HowItWorksPanelsProps) {
           {
             num: "1",
             title: "Open on your TV",
-            sub: "Open your TV browser and go to gaardarchive.dk",
+            sub: `Open your TV browser and go to ${hostDomain}/tv`,
           },
           {
             num: "2",
@@ -167,7 +168,7 @@ export function HowItWorksPanels({ locale }: HowItWorksPanelsProps) {
             fontWeight="700"
             fontFamily="ui-sans-serif, system-ui, sans-serif"
           >
-            gaardarchive.dk
+            {hostDomain}/tv
           </text>
           {/* Crisp mini QR block */}
           <rect x="146" y="45" width="44" height="44" rx="4" fill="#FFFDF9" />

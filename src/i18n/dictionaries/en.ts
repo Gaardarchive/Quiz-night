@@ -7,7 +7,7 @@ export const en: Dictionary = {
       "A lively digital pub quiz in Danish and English where your chosen Henrik sets the whole vibe.",
   },
   nav: {
-    brand: "gaardarchive.dk",
+    brand: "gaardarchive.com",
     tagline: "Digital Pub Quiz",
     home: "Home",
     quizzes: "Quizzes",
