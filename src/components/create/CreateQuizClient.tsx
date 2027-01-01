@@ -348,6 +348,7 @@ export function CreateQuizClient({ locale }: CreateQuizClientProps) {
             <input
               id="blind-quiz-topic"
               type="text"
+              maxLength={120}
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               onKeyDown={(e) => {

@@ -9,7 +9,9 @@ create extension if not exists pgcrypto;
 create table if not exists public.rooms (
   code text primary key check (code ~ '^[0-9]{4,6}$'),
   quiz_slug text not null,
-  custom_quiz_json jsonb,
+  custom_quiz_json jsonb check (
+    custom_quiz_json is null or pg_column_size(custom_quiz_json) <= 61440
+  ),
   locale text not null default 'da' check (locale in ('da', 'en')),
   henrik_id text not null default 'party',
   status text not null default 'lobby' check (
