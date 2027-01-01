@@ -32,6 +32,9 @@ import type { Locale, QuizmasterMood } from "@/types/quizmaster";
 interface QuizPlayerClientProps {
   quiz: PlayableQuiz;
   locale: Locale;
+  /** True for user-created local quizzes: reuses Henrik's classic host MP3s and keeps prompt TTS off by default. */
+  isCustomQuiz?: boolean;
+  defaultReadQuestionsAloud?: boolean;
 }
 
 type GamePhase =
@@ -72,8 +75,16 @@ function readInitialSetup(slug: string, locale: Locale) {
   };
 }
 
-export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
+export function QuizPlayerClient({
+  quiz,
+  locale,
+  isCustomQuiz = false,
+  defaultReadQuestionsAloud = true,
+}: QuizPlayerClientProps) {
   const { henrik } = useHenrik();
+  const [readPrompts, setReadPrompts] = useState(
+    isCustomQuiz ? defaultReadQuestionsAloud : true,
+  );
   const {
     speakText,
     stopSpeech,
@@ -261,15 +272,17 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
       currentQuestion.reactionMood,
     );
 
-    const spokenReveal = `${
-      locale === "da" ? "Det rigtige svar er" : "The correct answer is"
-    }: ${currentQuestion.answerText[locale]}. ${reaction.text}`;
+    const clipKey = isCustomQuiz
+      ? buildVoiceClipKey(henrik.id, locale, "host", "correctAnswer")
+      : buildVoiceClipKey(henrik.id, locale, quiz.slug, `${currentQuestion.id}-reveal`);
 
-    say(
-      spokenReveal,
-      reaction.mood,
-      buildVoiceClipKey(henrik.id, locale, quiz.slug, `${currentQuestion.id}-reveal`),
-    );
+    const spokenReveal = isCustomQuiz
+      ? reaction.text
+      : `${
+          locale === "da" ? "Det rigtige svar er" : "The correct answer is"
+        }: ${currentQuestion.answerText[locale]}. ${reaction.text}`;
+
+    say(spokenReveal, reaction.mood, clipKey);
   }, [
     currentQuestion.answerText,
     currentQuestion.hostReaction,
@@ -277,6 +290,7 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
     currentQuestion.reactionMood,
     globalQuestionNumber,
     henrik,
+    isCustomQuiz,
     locale,
     quiz.slug,
     say,
@@ -317,16 +331,16 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
         henrik.id === "party" && round.partyIntroLine
           ? round.partyIntroLine[locale]
           : `${henrik.dialogue.roundIntro[locale]} ${round.introLine[locale]}`;
-      say(
-        line,
-        "speaking",
-        buildVoiceClipKey(henrik.id, locale, quiz.slug, `r${round.number}-intro`),
-      );
+      const clipKey = isCustomQuiz
+        ? buildVoiceClipKey(henrik.id, locale, "host", "roundIntro")
+        : buildVoiceClipKey(henrik.id, locale, quiz.slug, `r${round.number}-intro`);
+      say(line, "speaking", clipKey);
     },
     [
       henrik.audioProfile,
       henrik.dialogue.roundIntro,
       henrik.id,
+      isCustomQuiz,
       locale,
       quiz.rounds,
       quiz.slug,
@@ -362,13 +376,23 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
       setSecondsLeft(durationSeconds);
       setIsPaused(false);
       setAwardedThisQuestion({});
-      say(
-        buildQuestionSpeech(q),
-        "speaking",
-        buildVoiceClipKey(henrik.id, locale, quiz.slug, `${q.id}-prompt`),
-      );
+      const promptText = buildQuestionSpeech(q);
+      if (isCustomQuiz && !readPrompts) {
+        // Classic-expressions-only mode: show prompt silently without burning TTS.
+        activeSpokenRef.current = { text: promptText, clipKey: undefined };
+        setCustomCaption(q.prompt[locale]);
+        setHostMood("speaking");
+      } else {
+        say(
+          promptText,
+          "speaking",
+          isCustomQuiz
+            ? undefined
+            : buildVoiceClipKey(henrik.id, locale, quiz.slug, `${q.id}-prompt`),
+        );
+      }
     },
-    [buildQuestionSpeech, durationSeconds, henrik.id, locale, quiz.rounds, quiz.slug, say, stopSpeech],
+    [buildQuestionSpeech, durationSeconds, henrik.id, isCustomQuiz, locale, quiz.rounds, quiz.slug, readPrompts, say, stopSpeech],
   );
 
   const goPreviousQuestion = useCallback(() => {
@@ -615,6 +639,26 @@ export function QuizPlayerClient({ quiz, locale }: QuizPlayerClientProps) {
 
         {/* Minimal Voice Controls */}
         <div className="flex items-center gap-2">
+          {isCustomQuiz ? (
+            <button
+              type="button"
+              onClick={() => setReadPrompts((prev) => !prev)}
+              className={`h-9 rounded-full px-3 text-[11px] font-semibold ring-1 transition ${
+                readPrompts
+                  ? "bg-brass/20 text-brass-soft ring-brass/45"
+                  : "bg-cream/8 text-cream-muted ring-cream/12 hover:text-cream"
+              }`}
+            >
+              {locale === "da"
+                ? readPrompts
+                  ? "Oplæsning: Til"
+                  : "Oplæsning: Fra"
+                : readPrompts
+                  ? "Read aloud: On"
+                  : "Read aloud: Off"}
+            </button>
+          ) : null}
+
           <button
             type="button"
             onClick={replayCurrentLine}
