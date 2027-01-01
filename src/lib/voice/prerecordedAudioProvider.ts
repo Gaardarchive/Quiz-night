@@ -25,6 +25,8 @@ export class PrerecordedAudioProvider implements VoiceProvider {
   private manifest: VoiceManifest | null = null;
   private activeAudio: HTMLAudioElement | null = null;
   private preloadedAudio = new Map<string, HTMLAudioElement>();
+  private lastEndedAt = 0;
+  private warmupTimer: number | null = null;
 
   constructor() {
     this.manifest = getCachedVoiceManifest();
@@ -100,6 +102,35 @@ export class PrerecordedAudioProvider implements VoiceProvider {
     };
   }
 
+  private wakeAudioOutput(): boolean {
+    if (typeof window === "undefined") return false;
+    // Only add a tiny wake-up cushion if audio has been idle > 1.5s
+    // (prevents TV/HDMI/Bluetooth soundbars from clipping the first word).
+    if (Date.now() - this.lastEndedAt < 1500) return false;
+    try {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext })
+          .webkitAudioContext;
+      if (AudioCtx) {
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        // Near-silent sub-audible pulse to wake HDMI/BT amplifiers cleanly.
+        gain.gain.value = 0.0002;
+        osc.frequency.value = 60;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+        window.setTimeout(() => void ctx.close().catch(() => {}), 400);
+      }
+    } catch {
+      // Ignore Web Audio edge cases.
+    }
+    return true;
+  }
+
   speak(options: VoiceSpeakOptions): boolean {
     if (typeof window === "undefined" || typeof Audio === "undefined") {
       return false;
@@ -133,6 +164,7 @@ export class PrerecordedAudioProvider implements VoiceProvider {
       audio.onended = () => {
         if (this.activeAudio === audio) {
           this.activeAudio = null;
+          this.lastEndedAt = Date.now();
           options.onEnd?.();
         }
       };
@@ -144,14 +176,26 @@ export class PrerecordedAudioProvider implements VoiceProvider {
         }
       };
 
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          if (this.activeAudio === audio) {
-            this.activeAudio = null;
-            options.onError?.();
-          }
-        });
+      const startPlayback = () => {
+        if (this.activeAudio !== audio) return;
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            if (this.activeAudio === audio) {
+              this.activeAudio = null;
+              options.onError?.();
+            }
+          });
+        }
+      };
+
+      if (this.wakeAudioOutput()) {
+        this.warmupTimer = window.setTimeout(() => {
+          this.warmupTimer = null;
+          startPlayback();
+        }, 260);
+      } else {
+        startPlayback();
       }
 
       return true;
@@ -162,6 +206,10 @@ export class PrerecordedAudioProvider implements VoiceProvider {
   }
 
   stop(): void {
+    if (this.warmupTimer !== null) {
+      window.clearTimeout(this.warmupTimer);
+      this.warmupTimer = null;
+    }
     const audio = this.activeAudio;
     this.activeAudio = null;
     if (!audio) return;

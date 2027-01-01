@@ -35,7 +35,9 @@ export function HostRoomClient({ code, locale }: HostRoomClientProps) {
     useRoomRealtime(code);
   const [busy, setBusy] = useState(false);
 
-  const quiz = room ? getPlayableQuizBySlug(room.quiz_slug) : undefined;
+  const quiz = room
+    ? room.custom_quiz_json ?? getPlayableQuizBySlug(room.quiz_slug)
+    : undefined;
   const currentRound = quiz?.rounds[room?.round_idx ?? 0];
   const currentQuestion = currentRound?.questions[room?.question_idx ?? 0];
 

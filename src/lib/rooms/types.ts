@@ -1,4 +1,5 @@
 import type { HenrikId } from "@/types/henrik";
+import type { PlayableQuiz } from "@/types/quiz";
 import type { Locale } from "@/types/quizmaster";
 
 export type RoomStatus =
@@ -12,6 +13,8 @@ export type RoomStatus =
 export interface RoomRow {
   code: string;
   quiz_slug: string;
+  /** Optional inline quiz payload for sealed AI / custom quizzes played live. */
+  custom_quiz_json?: PlayableQuiz | null;
   locale: Locale;
   henrik_id: HenrikId;
   status: RoomStatus;

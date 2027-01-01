@@ -13,6 +13,7 @@ import {
   Trash2,
 } from "lucide-react";
 import {
+  customQuizToPlayable,
   deleteCustomQuiz,
   listCustomQuizzes,
   saveCustomQuiz,
@@ -20,6 +21,8 @@ import {
   type CustomQuizDifficulty,
   type CustomQuizRecord,
 } from "@/lib/customQuizzes";
+import { createRoom } from "@/lib/rooms";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 import type { Locale } from "@/types/quizmaster";
 
 interface CreateQuizClientProps {
@@ -99,6 +102,7 @@ export function CreateQuizClient({ locale }: CreateQuizClientProps) {
   const [sealedQuiz, setSealedQuiz] = useState<CustomQuizRecord | null>(null);
   const [savedQuizzes, setSavedQuizzes] = useState<CustomQuizRecord[]>([]);
   const [showProNotice, setShowProNotice] = useState(false);
+  const [launchingId, setLaunchingId] = useState<string | null>(null);
 
   useEffect(() => {
     const id = window.setTimeout(() => setSavedQuizzes(listCustomQuizzes()), 0);
@@ -203,6 +207,48 @@ export function CreateQuizClient({ locale }: CreateQuizClientProps) {
     setError(null);
   };
 
+  const launchLiveTvRoom = async (record: CustomQuizRecord) => {
+    setError(null);
+    if (!isSupabaseConfigured()) {
+      setError(
+        locale === "da"
+          ? "Live TV-rum med QR-kode kræver Supabase-opsætning."
+          : "Live TV rooms with QR code require Supabase setup.",
+      );
+      return;
+    }
+
+    setLaunchingId(record.id);
+    try {
+      const playable = customQuizToPlayable(record);
+      const room = await createRoom({
+        quizSlug: playable.slug,
+        customQuiz: playable,
+        locale,
+        henrikId: "party",
+        timerSeconds: 30,
+      });
+      router.push(`/${locale}/room/${room.code}/tv`);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes("custom_quiz_json") || msg.includes("42703") || msg.includes("PGRST204")) {
+        setError(
+          locale === "da"
+            ? "Mangler én kolonne i Supabase. Kør i SQL Editor: alter table public.rooms add column if not exists custom_quiz_json jsonb;"
+            : "Missing one Supabase column. Run in SQL Editor: alter table public.rooms add column if not exists custom_quiz_json jsonb;",
+        );
+      } else {
+        setError(
+          locale === "da"
+            ? `Kunne ikke åbne Live TV-rum: ${msg}`
+            : `Could not open Live TV room: ${msg}`,
+        );
+      }
+    } finally {
+      setLaunchingId(null);
+    }
+  };
+
   return (
     <div className="mx-auto max-w-2xl space-y-8 py-2">
       {/* Compact, centered heading */}
@@ -250,11 +296,27 @@ export function CreateQuizClient({ locale }: CreateQuizClientProps) {
           <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
             <button
               type="button"
-              onClick={() => router.push(`/${locale}/custom/${sealedQuiz.id}/play`)}
-              className="inline-flex h-16 items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-brass via-violet to-magenta px-10 text-lg font-bold text-pub-bg shadow-xl transition hover:scale-[1.02] hover:brightness-105 focus:outline-none focus:ring-4 focus:ring-brass/50"
+              disabled={launchingId === sealedQuiz.id}
+              onClick={() => void launchLiveTvRoom(sealedQuiz)}
+              className="inline-flex h-16 items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-brass via-violet to-magenta px-10 text-lg font-bold text-pub-bg shadow-xl transition hover:scale-[1.02] hover:brightness-105 focus:outline-none focus:ring-4 focus:ring-brass/50 disabled:opacity-60"
             >
-              <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-              <span>{locale === "da" ? "Start quizzen" : "Start Quiz"}</span>
+              {launchingId === sealedQuiz.id ? (
+                <>
+                  <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                  <span>
+                    {locale === "da" ? "Åbner TV-rum…" : "Opening TV room…"}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <Play className="h-5 w-5 fill-current" aria-hidden="true" />
+                  <span>
+                    {locale === "da"
+                      ? "Start live med QR-kode"
+                      : "Start live with QR code"}
+                  </span>
+                </>
+              )}
             </button>
 
             <button
@@ -266,6 +328,12 @@ export function CreateQuizClient({ locale }: CreateQuizClientProps) {
               <span>{locale === "da" ? "Lav en ny" : "Create another"}</span>
             </button>
           </div>
+
+          {error ? (
+            <p className="rounded-2xl bg-magenta/15 px-4 py-3 text-xs font-medium text-magenta-soft ring-1 ring-magenta/35">
+              {error}
+            </p>
+          ) : null}
         </section>
       ) : (
         <section className="space-y-6 rounded-[2rem] bg-pub-panel/90 p-6 shadow-2xl ring-1 ring-brass/25 sm:p-8">
@@ -437,13 +505,16 @@ export function CreateQuizClient({ locale }: CreateQuizClientProps) {
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() =>
-                      router.push(`/${locale}/custom/${item.id}/play`)
-                    }
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-brass px-5 text-sm font-bold text-pub-bg transition hover:brightness-105"
+                    disabled={launchingId === item.id}
+                    onClick={() => void launchLiveTvRoom(item)}
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-brass px-5 text-sm font-bold text-pub-bg transition hover:brightness-105 disabled:opacity-60"
                   >
-                    <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                    <span>{locale === "da" ? "Spil" : "Play"}</span>
+                    {launchingId === item.id ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                    ) : (
+                      <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                    )}
+                    <span>{locale === "da" ? "Spil live" : "Play live"}</span>
                   </button>
                   <button
                     type="button"

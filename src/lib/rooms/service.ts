@@ -1,6 +1,6 @@
 import { getSupabaseClient } from "@/lib/supabase/client";
 import type { HenrikId } from "@/types/henrik";
-import type { QuizQuestion } from "@/types/quiz";
+import type { PlayableQuiz, QuizQuestion } from "@/types/quiz";
 import type { Locale } from "@/types/quizmaster";
 import { computeAutoScores } from "./scoring";
 import type {
@@ -67,26 +67,32 @@ export async function createRoom(params: {
   locale: Locale;
   henrikId: HenrikId;
   timerSeconds: number;
+  customQuiz?: PlayableQuiz | null;
 }): Promise<RoomRow> {
   const supabase = getSupabaseClient();
   const hostSecret = generateSecret();
 
   for (let attempt = 0; attempt < 5; attempt++) {
     const code = generateRoomCode();
+    const rowPayload: Record<string, unknown> = {
+      code,
+      quiz_slug: params.quizSlug,
+      locale: params.locale,
+      henrik_id: params.henrikId,
+      status: "lobby" satisfies RoomStatus,
+      round_idx: 0,
+      question_idx: 0,
+      timer_seconds: params.timerSeconds,
+      is_paused: false,
+      host_secret: hostSecret,
+    };
+    if (params.customQuiz) {
+      rowPayload.custom_quiz_json = params.customQuiz;
+    }
+
     const { data, error } = await supabase
       .from("rooms")
-      .insert({
-        code,
-        quiz_slug: params.quizSlug,
-        locale: params.locale,
-        henrik_id: params.henrikId,
-        status: "lobby" satisfies RoomStatus,
-        round_idx: 0,
-        question_idx: 0,
-        timer_seconds: params.timerSeconds,
-        is_paused: false,
-        host_secret: hostSecret,
-      })
+      .insert(rowPayload)
       .select()
       .single();
 

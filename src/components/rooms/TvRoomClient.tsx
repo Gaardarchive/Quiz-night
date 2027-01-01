@@ -62,7 +62,12 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
     return () => window.clearTimeout(id);
   }, [code, locale]);
 
-  const quiz = room ? getPlayableQuizBySlug(room.quiz_slug) : undefined;
+  const quiz = room
+    ? room.custom_quiz_json ?? getPlayableQuizBySlug(room.quiz_slug)
+    : undefined;
+  const isCustomQuiz = Boolean(
+    room?.custom_quiz_json || room?.quiz_slug.startsWith("custom-"),
+  );
   const currentRound = quiz?.rounds[room?.round_idx ?? 0];
   const currentQuestion = currentRound?.questions[room?.question_idx ?? 0];
 
@@ -170,12 +175,14 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
         playSoundCheckChime(henrik.audioProfile);
         speakText(line, "speaking", {
           updateCaption: false,
-          clipKey: buildVoiceClipKey(
-            henrik.id,
-            locale,
-            quiz.slug,
-            `r${currentRound.number}-intro`,
-          ),
+          clipKey: isCustomQuiz
+            ? buildVoiceClipKey(henrik.id, locale, "host", "roundIntro")
+            : buildVoiceClipKey(
+                henrik.id,
+                locale,
+                quiz.slug,
+                `r${currentRound.number}-intro`,
+              ),
         });
         return;
       }
@@ -190,15 +197,17 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
             : base;
         setCaption(base);
         setHostMood("speaking");
-        speakText(speech, "speaking", {
-          updateCaption: false,
-          clipKey: buildVoiceClipKey(
-            henrik.id,
-            locale,
-            quiz.slug,
-            `${currentQuestion.id}-prompt`,
-          ),
-        });
+        if (!isCustomQuiz) {
+          speakText(speech, "speaking", {
+            updateCaption: false,
+            clipKey: buildVoiceClipKey(
+              henrik.id,
+              locale,
+              quiz.slug,
+              `${currentQuestion.id}-prompt`,
+            ),
+          });
+        }
         return;
       }
 
@@ -216,14 +225,16 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
         setCaption(line);
         setHostMood(reaction.mood);
         playSoundCheckChime(henrik.audioProfile);
-        speakText(line, reaction.mood, {
+        speakText(isCustomQuiz ? reaction.text : line, reaction.mood, {
           updateCaption: false,
-          clipKey: buildVoiceClipKey(
-            henrik.id,
-            locale,
-            quiz.slug,
-            `${currentQuestion.id}-reveal`,
-          ),
+          clipKey: isCustomQuiz
+            ? buildVoiceClipKey(henrik.id, locale, "host", "correctAnswer")
+            : buildVoiceClipKey(
+                henrik.id,
+                locale,
+                quiz.slug,
+                `${currentQuestion.id}-reveal`,
+              ),
         });
         return;
       }
@@ -264,6 +275,7 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
     currentQuestion,
     currentRound,
     henrik,
+    isCustomQuiz,
     locale,
     quiz,
     room,
@@ -444,7 +456,7 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
   const canPause = room.status !== "lobby" && room.status !== "final";
 
   return (
-    <div className="flex h-[calc(100vh-110px)] min-h-[560px] flex-col gap-4 overflow-hidden">
+    <div className="flex h-[calc(100vh-104px)] min-h-[520px] flex-col gap-3 overflow-hidden">
       {/* Ultra-slim TV status bar */}
       <div className="flex items-center justify-between gap-4 rounded-full bg-pub-panel/80 px-5 py-2 ring-1 ring-cream/10">
         <div className="flex items-center gap-4">
@@ -524,22 +536,22 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
       </div>
 
       {/* Main No-Scroll 16:9 Grid */}
-      <div className="grid min-h-0 flex-1 gap-5 lg:grid-cols-12">
-        <section className="flex min-h-0 flex-col justify-center rounded-[2.25rem] bg-gradient-to-br from-pub-panel/95 via-pub-surface/80 to-pub-bg/95 p-7 shadow-2xl ring-1 ring-cream/12 lg:col-span-8">
+      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-12">
+        <section className="flex min-h-0 flex-col justify-center rounded-[2rem] bg-gradient-to-br from-pub-panel/95 via-pub-surface/80 to-pub-bg/95 p-5 shadow-2xl ring-1 ring-cream/12 lg:col-span-8 xl:p-7">
           {/* LOBBY: QR + Code + Live Players + One "Start showet" button */}
           {room.status === "lobby" ? (
-            <div className="grid items-center gap-8 md:grid-cols-2">
+            <div className="grid items-center gap-6 md:grid-cols-2">
               <div className="flex flex-col items-center text-center">
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-brass-soft">
                   {locale === "da"
                     ? "Scan med mobilen"
                     : "Scan with your phone"}
                 </p>
-                <div className="mt-4 rounded-3xl bg-white p-4 shadow-2xl">
+                <div className="mt-3 rounded-3xl bg-white p-3 shadow-2xl">
                   {joinUrl ? (
-                    <QRCodeSVG value={joinUrl} size={196} />
+                    <QRCodeSVG value={joinUrl} size={172} />
                   ) : (
-                    <div className="h-[196px] w-[196px]" />
+                    <div className="h-[172px] w-[172px]" />
                   )}
                 </div>
                 <p className="mt-4 text-sm text-cream-muted">
@@ -681,9 +693,17 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
                   </div>
                 ) : null}
 
-                <h2 className="mt-5 font-display text-3xl font-semibold leading-snug text-cream xl:text-[2.45rem]">
+                <h2 className="mt-4 font-display text-2xl font-semibold leading-snug text-cream sm:text-3xl xl:text-[2.25rem]">
                   {currentQuestion.prompt[locale]}
                 </h2>
+
+                {currentQuestion.format === "numerical" ? (
+                  <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-brass/18 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brass-soft ring-1 ring-brass/35">
+                    {locale === "da"
+                      ? "Tal-gæt · Tættest på får point"
+                      : "Number guess · Closest wins"}
+                  </p>
+                ) : null}
 
                 {currentQuestion.format === "multiple_choice" &&
                 currentQuestion.options ? (
@@ -845,9 +865,9 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
         </section>
 
         {/* Right Column: Henrik + Fixed-order Scoreboard */}
-        <aside className="flex min-h-0 flex-col gap-4 lg:col-span-4">
-          <div className="rounded-[2rem] bg-gradient-to-b from-pub-panel/95 to-pub-bg/95 p-4 ring-1 ring-cream/12">
-            <div className="mx-auto max-w-[230px]">
+        <aside className="flex min-h-0 flex-col gap-3 lg:col-span-4">
+          <div className="rounded-[2rem] bg-gradient-to-b from-pub-panel/95 to-pub-bg/95 p-3.5 ring-1 ring-cream/12">
+            <div className="mx-auto max-w-[184px]">
               <HenrikArtwork
                 henrik={henrik}
                 mood={hostMood}

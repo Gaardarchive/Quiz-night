@@ -9,6 +9,7 @@ create extension if not exists pgcrypto;
 create table if not exists public.rooms (
   code text primary key check (code ~ '^[0-9]{4,6}$'),
   quiz_slug text not null,
+  custom_quiz_json jsonb,
   locale text not null default 'da' check (locale in ('da', 'en')),
   henrik_id text not null default 'party',
   status text not null default 'lobby' check (
