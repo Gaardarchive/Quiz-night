@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { CookieConsentBanner } from "@/components/analytics/CookieConsentBanner";
 import { HenrikProvider } from "@/components/henrik/HenrikProvider";
 import { FeedbackWidget } from "@/components/layout/FeedbackWidget";
 import { LocaleLangSync } from "@/components/layout/LocaleLangSync";
@@ -25,6 +26,16 @@ export async function generateMetadata({
   return {
     title: dictionary.meta.siteTitle,
     description: dictionary.meta.siteDescription,
+    alternates: {
+      canonical:
+        locale === "en"
+          ? "https://gaardarchive.com/en"
+          : "https://gaardarchive.dk/da",
+      languages: {
+        en: "https://gaardarchive.com/en",
+        da: "https://gaardarchive.dk/da",
+      },
+    },
   };
 }
 
@@ -55,8 +66,9 @@ export default async function LocaleLayout({
             <QuizmasterStage dictionary={dictionary} />
           </div>
 
-          <SiteFooter dictionary={dictionary} />
+          <SiteFooter locale={locale} dictionary={dictionary} />
         </div>
+        <CookieConsentBanner locale={locale} />
         {process.env.NODE_ENV === "development" ? (
           <FeedbackWidget locale={locale} />
         ) : null}

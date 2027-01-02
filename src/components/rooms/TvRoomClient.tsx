@@ -17,12 +17,14 @@ import { HenrikArtwork } from "@/components/henrik/HenrikArtwork";
 import { useHenrik } from "@/components/henrik/HenrikProvider";
 import { useQuizmaster } from "@/components/quizmaster";
 import { getPlayableQuizBySlug } from "@/content/quizzes";
+import { trackEvent } from "@/lib/analytics";
 import { playSoundCheckChime } from "@/lib/audio";
 import { scoreQuestionAnswers, updateRoomState } from "@/lib/rooms";
 import { useRoomRealtime } from "@/lib/rooms/useRoomRealtime";
 import { buildVoiceClipKey, getVoiceProvider } from "@/lib/voice";
 import { getRevealReaction } from "@/lib/voice/reactions";
 import type { Locale, QuizmasterMood } from "@/types/quizmaster";
+import { AdBreakCard } from "./AdBreakCard";
 
 interface TvRoomClientProps {
   code: string;
@@ -32,6 +34,8 @@ interface TvRoomClientProps {
 const ROUND_INTRO_SECONDS = 6;
 const REVEAL_SECONDS = 8;
 const SUMMARY_SECONDS = 10;
+const AD_BREAK_INTERVAL = 10;
+const AD_BREAK_SECONDS = 12;
 
 /**
  * Self-hosted, no-scroll 16:9 TV presentation stage driven by Supabase Realtime.
@@ -51,9 +55,14 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
   const [caption, setCaption] = useState("");
   const [hostMood, setHostMood] = useState<QuizmasterMood>("welcoming");
   const [starting, setStarting] = useState(false);
+  const [adBreak, setAdBreak] = useState<{
+    questionsCompleted: number;
+    secondsLeft: number;
+  } | null>(null);
 
   const announcedKeyRef = useRef<string>("");
   const revealingRef = useRef<boolean>(false);
+  const shownAdMarksRef = useRef<Set<number>>(new Set());
 
   useEffect(() => {
     const id = window.setTimeout(() => {
@@ -112,6 +121,12 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
   const handleStartShow = async () => {
     setStarting(true);
     try {
+      shownAdMarksRef.current.clear();
+      setAdBreak(null);
+      trackEvent("tv_room_started", {
+        is_ai_quiz: isCustomQuiz,
+        locale,
+      });
       await updateRoomState(code, {
         status: "round_intro",
         round_idx: 0,
@@ -123,6 +138,32 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
       setStarting(false);
     }
   };
+
+  const advanceAfterReveal = useCallback(() => {
+    if (!room || !quiz || !currentRound) return;
+    setAdBreak(null);
+    if (room.question_idx < currentRound.questions.length - 1) {
+      void updateRoomState(code, {
+        status: "question",
+        round_idx: room.round_idx,
+        question_idx: room.question_idx + 1,
+        is_paused: false,
+        question_started_at: new Date().toISOString(),
+      });
+    } else if (room.round_idx < quiz.rounds.length - 1) {
+      void updateRoomState(code, {
+        status: "round_summary",
+        is_paused: false,
+      });
+    } else {
+      trackEvent("quiz_completed", {
+        is_ai_quiz: isCustomQuiz,
+        player_count: players.length,
+        locale,
+      });
+      void updateRoomState(code, { status: "final", is_paused: false });
+    }
+  }, [code, currentRound, isCustomQuiz, locale, players.length, quiz, room]);
 
   // Keyboard pause shortcut (P or Space)
   useEffect(() => {
@@ -338,7 +379,7 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
 
   // Hands-free auto-advance through round_intro, reveal, and round_summary!
   useEffect(() => {
-    if (!room || !quiz || !currentRound || room.is_paused) {
+    if (!room || !quiz || !currentRound || room.is_paused || adBreak) {
       const clearId = window.setTimeout(() => setAutoCountdown(null), 0);
       return () => window.clearTimeout(clearId);
     }
@@ -360,22 +401,31 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
     } else if (room.status === "reveal") {
       duration = REVEAL_SECONDS;
       onDone = () => {
-        if (room.question_idx < currentRound.questions.length - 1) {
-          void updateRoomState(code, {
-            status: "question",
-            round_idx: room.round_idx,
-            question_idx: room.question_idx + 1,
-            is_paused: false,
-            question_started_at: new Date().toISOString(),
+        const prevCount = quiz.rounds
+          .slice(0, room.round_idx)
+          .reduce((sum, r) => sum + r.questions.length, 0);
+        const completedTotal = prevCount + room.question_idx + 1;
+        const hasMore =
+          room.question_idx < currentRound.questions.length - 1 ||
+          room.round_idx < quiz.rounds.length - 1;
+
+        if (
+          hasMore &&
+          completedTotal % AD_BREAK_INTERVAL === 0 &&
+          !shownAdMarksRef.current.has(completedTotal)
+        ) {
+          shownAdMarksRef.current.add(completedTotal);
+          trackEvent("ad_break_shown", {
+            after_question: completedTotal,
+            locale,
           });
-        } else if (room.round_idx < quiz.rounds.length - 1) {
-          void updateRoomState(code, {
-            status: "round_summary",
-            is_paused: false,
+          setAdBreak({
+            questionsCompleted: completedTotal,
+            secondsLeft: AD_BREAK_SECONDS,
           });
-        } else {
-          void updateRoomState(code, { status: "final", is_paused: false });
+          return;
         }
+        advanceAfterReveal();
       };
     } else if (room.status === "round_summary") {
       duration = SUMMARY_SECONDS;
@@ -410,7 +460,24 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
       window.clearTimeout(initId);
       window.clearInterval(id);
     };
-  }, [code, currentRound, quiz, room]);
+  }, [adBreak, advanceAfterReveal, code, currentRound, locale, quiz, room]);
+
+  // Countdown for the halftime sponsor / ad break after every 10th question.
+  useEffect(() => {
+    if (!adBreak) return undefined;
+    const id = window.setInterval(() => {
+      setAdBreak((prev) => {
+        if (!prev) return null;
+        if (prev.secondsLeft <= 1) {
+          window.clearInterval(id);
+          window.setTimeout(() => advanceAfterReveal(), 0);
+          return null;
+        }
+        return { ...prev, secondsLeft: prev.secondsLeft - 1 };
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [adBreak, advanceAfterReveal]);
 
   if (!configured) {
     return (
@@ -538,8 +605,18 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
       {/* Main No-Scroll 16:9 Grid */}
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-12">
         <section className="flex min-h-0 flex-col justify-center rounded-[2rem] bg-gradient-to-br from-pub-panel/95 via-pub-surface/80 to-pub-bg/95 p-5 shadow-2xl ring-1 ring-cream/12 lg:col-span-8 xl:p-7">
+          {/* AD / HALFTIME BREAK (after every 10th question) */}
+          {adBreak ? (
+            <AdBreakCard
+              locale={locale}
+              secondsLeft={adBreak.secondsLeft}
+              questionsCompleted={adBreak.questionsCompleted}
+              onContinue={advanceAfterReveal}
+            />
+          ) : null}
+
           {/* LOBBY: QR + Code + Live Players + One "Start showet" button */}
-          {room.status === "lobby" ? (
+          {!adBreak && room.status === "lobby" ? (
             <div className="grid items-center gap-6 md:grid-cols-2">
               <div className="flex flex-col items-center text-center">
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-brass-soft">
@@ -618,7 +695,7 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
           ) : null}
 
           {/* ROUND INTRO */}
-          {room.status === "round_intro" && currentRound ? (
+          {!adBreak && room.status === "round_intro" && currentRound ? (
             <div className="text-center">
               <p className="font-display text-2xl font-semibold text-brass">
                 {locale === "da"
@@ -642,7 +719,8 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
           ) : null}
 
           {/* QUESTION & REVEAL */}
-          {(room.status === "question" || room.status === "reveal") &&
+          {!adBreak &&
+          (room.status === "question" || room.status === "reveal") &&
           currentQuestion &&
           currentRound ? (
             <div className="flex h-full flex-col justify-between gap-4">
@@ -790,7 +868,7 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
           ) : null}
 
           {/* ROUND SUMMARY */}
-          {room.status === "round_summary" ? (
+          {!adBreak && room.status === "round_summary" ? (
             <div>
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="font-display text-4xl font-semibold text-cream">
@@ -830,7 +908,7 @@ export function TvRoomClient({ code, locale }: TvRoomClientProps) {
           ) : null}
 
           {/* FINAL */}
-          {room.status === "final" ? (
+          {!adBreak && room.status === "final" ? (
             <div className="text-center">
               <Trophy className="mx-auto h-16 w-16 text-brass" />
               <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-brass-soft">

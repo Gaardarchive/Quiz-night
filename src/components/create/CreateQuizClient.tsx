@@ -21,6 +21,7 @@ import {
   type CustomQuizDifficulty,
   type CustomQuizRecord,
 } from "@/lib/customQuizzes";
+import { trackEvent } from "@/lib/analytics";
 import { createRoom } from "@/lib/rooms";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import type { Locale } from "@/types/quizmaster";
@@ -184,6 +185,11 @@ export function CreateQuizClient({ locale }: CreateQuizClientProps) {
       const next = saveCustomQuiz(record);
       setSavedQuizzes(next);
       setSealedQuiz(record);
+      trackEvent("ai_quiz_created", {
+        question_count: generated.length,
+        difficulty,
+        locale,
+      });
     } catch {
       setError(
         locale === "da"
