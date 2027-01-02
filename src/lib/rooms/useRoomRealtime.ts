@@ -69,7 +69,21 @@ export function useRoomRealtime(code: string): UseRoomRealtimeResult {
           if (payload.eventType === "DELETE") {
             setRoom(null);
           } else {
-            setRoom(payload.new as RoomRow);
+            const incoming = payload.new as RoomRow;
+            setRoom((prev) => {
+              if (!prev) return incoming;
+              const sameQuiz =
+                prev.code === incoming.code &&
+                prev.quiz_slug === incoming.quiz_slug;
+              return {
+                ...prev,
+                ...incoming,
+                // Preserve TOASTed jsonb payloads omitted by Postgres Realtime on UPDATE.
+                custom_quiz_json:
+                  incoming.custom_quiz_json ??
+                  (sameQuiz ? prev.custom_quiz_json ?? null : null),
+              };
+            });
           }
         },
       )
